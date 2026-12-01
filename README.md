@@ -19,6 +19,10 @@ Bilingual (English / Vietnamese) Lean learning portal: 10 modules, quizzes and a
 
 ## Deploy on Cloudflare Pages
 
+Live at **https://leanelevate.com**. The Cloudflare Pages project `leanelevate` is connected to this repo: every push to `main` deploys automatically.
+
+Setup used (for reference):
+
 1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → choose this repo.
 2. Framework preset: **None**. Build command: *(empty)*. Build output directory: `/`.
 3. Deploy. Every push to `main` redeploys automatically.

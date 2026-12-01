@@ -1,0 +1,92 @@
+/* ================= LeanElevate · V3 light theme ================= */
+:root:not(#v3x){--bg:#F5FAF7;--surface:#FFFFFF;--surface-2:#EDF6F1;--ink:#18332C;--ink-2:#55716A;--line:#DCEBE3;
+ --accent:#078B64;--accent-ink:#FFFFFF;--andon:#E0A526;--ok:#078B64;--warn:#C98A0B;--bad:#D64B37;--body:#34514A;
+ --deep:#102C25;--fresh:#35C58A;--mint:#E3F4EC;--pic-bg:#FFFFFF;--pic-ink:#14202B;
+ --f-display:"Lexend","Be Vietnam Pro","Segoe UI",system-ui,sans-serif;--f-body:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;
+ --r-sm:10px;--r:14px;--r-lg:20px;--sh:0 1px 2px rgba(16,44,37,.04),0 10px 30px rgba(16,44,37,.07);--glass:none;color-scheme:light}
+body{background:var(--bg);color:var(--ink)}
+h1,h2,h3,.pagehead h1,.sec2 h2{font-family:var(--f-display);color:var(--deep);letter-spacing:-.025em}
+/* background: soft light, no dark forest */
+.forest{background:radial-gradient(70% 55% at 88% 0%,#DDF3E8 0%,rgba(221,243,232,0) 70%),radial-gradient(55% 50% at 0% 100%,#E7F6EE 0%,rgba(231,246,238,0) 70%),#F5FAF7!important}
+.forest svg{display:none}.forest::after{display:none!important}
+/* nav */
+nav[aria-label=Main]{background:rgba(255,255,255,.86)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:blur(14px) saturate(1.2)}
+nav>button{color:var(--body);font-weight:500;border-radius:999px}
+nav>button:hover{background:var(--surface-2);color:var(--deep)}
+nav>button[aria-current=page]{background:var(--mint);color:var(--accent);font-weight:600}
+.brand{gap:10px}.brand .logo{width:auto;height:auto;background:none}
+.brand span:last-child{display:inline!important;font-family:"Lexend",var(--f-display);font-weight:700;font-size:1.28rem;letter-spacing:-.02em;color:var(--deep)}
+.brand em,.sfl em,.aub em{color:var(--accent);font-style:normal}
+.lelogo{width:44px;height:33px;display:block}
+.lang{border-color:var(--line)!important}
+.lang button[aria-pressed=true]{background:var(--accent)!important;color:#fff!important}
+/* surfaces */
+.card{background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
+.btn{border-radius:999px;font-weight:600;padding:11px 22px}
+.btn:hover{filter:brightness(1.05);box-shadow:0 8px 20px rgba(7,139,100,.22)}
+.btn.ghost{background:#fff!important;color:var(--accent)!important;border:1.5px solid var(--accent)!important;backdrop-filter:none}
+.btn.ghost:hover{background:var(--mint)!important;box-shadow:none}
+.eyebrow2{font-family:var(--f-body);letter-spacing:.04em;text-transform:none;font-size:.85rem;font-weight:700;color:var(--accent);background:var(--mint);padding:5px 12px;border-radius:999px}
+.eyebrow2 i{box-shadow:0 0 0 3px rgba(7,139,100,.18)}
+.morel,.lnk{color:var(--accent)}
+.sbox{background:#fff!important;border:1px solid var(--line)!important;color:var(--ink)!important;border-radius:999px!important}
+.fc{background:#fff;border-color:var(--line);color:var(--body)}
+.fc[aria-pressed=true]{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
+.mono{color:var(--ink-2)}
+::selection{background:#CDEEDD}
+/* footer */
+.sfoot{background:#fff;border-top:1px solid var(--line)}
+.sfoot a i{background:var(--accent);color:#fff}
+/* ---------- games keep their console look: dark scope ---------- */
+.pf,.g5,.g5res,.gres{--bg:#0C110C;--surface:rgba(24,36,24,.92);--surface-2:rgba(206,219,199,.07);--ink:#F1F5EE;--ink-2:#A9B8A2;--line:rgba(206,219,199,.16);
+ --accent:#91ED51;--accent-ink:#0C110C;--andon:#F2C14E;--ok:#91ED51;--warn:#F2C14E;--bad:#FF8A73;--body:#CEDBC7;
+ color:var(--ink);background:radial-gradient(120% 90% at 80% 0%,#1F3020 0%,#121A12 60%,#0E150E 100%);border-radius:22px;padding:16px;box-shadow:0 18px 40px rgba(16,44,37,.18)}
+.pf h1,.pf h2,.pf h3,.pf h4,.g5 h1,.g5 h2,.g5 h3,.g5 h4,.g5res h2,.g5res h3{color:var(--ink)}
+.pf .card,.g5 .card{background:var(--surface);border-color:var(--line);box-shadow:none}
+.pf .btn.ghost,.g5 .btn.ghost,.g5res .btn.ghost{background:rgba(18,27,18,.42)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+
+.pf .fc,.g5 .fc{background:rgba(206,219,199,.06);color:var(--body);border-color:var(--line)}
+.pf .sup,.g5 .sup{color:var(--ink-2)}
+/* ---------- home hero ---------- */
+.v3hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:center;padding:18px 0 8px;position:relative}
+.v3pill{display:inline-flex;align-items:center;gap:8px;background:var(--mint);color:var(--accent);font-weight:700;font-size:.9rem;padding:6px 14px;border-radius:999px}
+.v3pill svg{width:14px;height:14px}
+.v3hero h1{font-family:"Lexend",var(--f-display);font-weight:700;line-height:1.02;letter-spacing:-.035em;margin:18px 0 18px;color:var(--deep);max-width:none}
+.v3hero h1 .t1{display:block;font-size:clamp(2.6rem,1.6rem + 4vw,4.2rem)}
+.v3hero h1 .t2,.v3hero h1 .t3{display:block;font-size:clamp(1.9rem,1.2rem + 2.8vw,3rem);margin-top:6px}
+.v3hero h1 .g{color:var(--accent)}
+.v3hero p.lead{font-size:1.1rem;line-height:1.6;color:var(--body);max-width:52ch;margin:0 0 24px}
+.v3hero .row{gap:12px;flex-wrap:wrap}
+.v3hero .btn{min-height:48px;padding:12px 24px;font-size:1rem}
+.v3hero .hprog{margin-top:22px}
+.v3art{position:relative;min-height:380px}
+.v3art svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.v3chip{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:0 12px 30px rgba(16,44,37,.1);font-weight:600;font-size:.88rem;color:var(--deep);line-height:1.2;cursor:pointer;font-family:inherit;text-align:left}
+.v3chip:hover{border-color:var(--fresh);transform:translateY(-2px)}.v3chip{transition:transform .2s,border-color .2s}
+.v3chip i{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none}
+.v3chip.c1{top:6%;right:0}.v3chip.c1 i{background:#E3F0FB;color:#1C6FB5}
+.v3chip.c2{top:40%;right:4%}.v3chip.c2 i{background:#E3F4EC;color:var(--accent)}
+.v3chip.c3{bottom:8%;right:0}.v3chip.c3 i{background:#FFF3D6;color:#C98A0B}
+.v3ring{position:absolute;left:4%;bottom:6%;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 18px;box-shadow:0 12px 30px rgba(16,44,37,.1);display:flex;align-items:center;gap:14px}
+.v3ring b{display:block;font-family:"Lexend";font-size:.95rem;color:var(--deep)}.v3ring span{font-size:.8rem;color:var(--ink-2)}
+.v3feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);margin:18px 0 8px;padding:6px}
+.v3feat>div{display:flex;align-items:center;gap:12px;padding:16px 18px;position:relative}
+.v3feat>div+div::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1px;background:var(--line)}
+.v3feat i{width:44px;height:44px;border-radius:14px;background:var(--mint);color:var(--accent);display:grid;place-items:center;flex:none}
+.v3feat b{display:block;font-size:.95rem;color:var(--deep);line-height:1.25}.v3feat span{font-size:.8rem;color:var(--ink-2)}
+.v3band{display:flex;align-items:center;gap:18px;margin:56px 0 0;padding:22px 26px;border-radius:22px;background:linear-gradient(100deg,#D9F2E6 0%,#BDE8D2 55%,#9EDDBE 100%);position:relative;overflow:hidden}
+.v3band b{display:block;font-family:"Lexend";font-size:1.25rem;color:var(--deep)}.v3band span{color:#2E5A4C}
+.v3band svg.mt{position:absolute;right:0;bottom:0;height:100%;width:auto;opacity:.9}
+.v3band .tg{width:52px;height:52px;flex:none;color:var(--deep)}
+@media(max-width:900px){.v3hero{grid-template-columns:minmax(0,1fr)}.v3art{min-height:320px}.v3feat{grid-template-columns:repeat(2,minmax(0,1fr))}.v3feat>div:nth-child(3)::before{display:none}}
+@media(max-width:560px){.v3feat{grid-template-columns:minmax(0,1fr)}.v3feat>div::before{display:none}.v3chip{font-size:.78rem;padding:8px 10px}.v3chip i{width:30px;height:30px}.v3art{min-height:300px}}
+main{max-width:1160px}
+nav[aria-label=Main]{padding-left:max(20px,calc((100vw - 1160px)/2))!important;padding-right:max(20px,calc((100vw - 1160px)/2))!important}
+.sfoot{padding-left:max(20px,calc((100vw - 1160px)/2));padding-right:max(20px,calc((100vw - 1160px)/2))}
+.v3hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.v3art{min-height:430px}
+.v3art svg.scene{inset:0 16% 0 0;width:84%}
+.v3chip.c1{top:4%;right:0}.v3chip.c2{top:38%;right:0}.v3chip.c3{top:70%;right:0;bottom:auto}
+.v3ring{left:0;bottom:2%}
+.v3hero .btn{font-size:.95rem;padding:12px 20px}
+.v3hero .hprog{max-width:none}

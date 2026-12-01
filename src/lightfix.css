@@ -1,0 +1,24 @@
+/* ---- contrast fixes for the light themes (V3/V4) ---- */
+.ff.back{background:linear-gradient(135deg,#0E3B2E 0%,#145C45 100%)!important;border-color:transparent!important}
+.ff.back p{color:#FFFFFF!important}.ff.back .mono{color:#9FD9BE!important}
+.fc[aria-pressed=true] .mono{color:#CFE7DD!important}
+.vlen{color:#FFFFFF!important;background:rgba(0,0,0,.55)!important}
+.glo{color:#05674A!important}
+.gsimk{color:#05674A!important}.gsimk.k{color:#1C5F99!important;background:#E3F0FB!important}
+.stag.s-service{--sc:#9A6700}
+/* Blast keeps its night-sky arena: dark scope */
+.bl{--surface:rgba(24,36,24,.92);--surface-2:rgba(206,219,199,.07);--ink:#F1F5EE;--ink-2:#A9B8A2;--line:rgba(206,219,199,.16);--accent:#91ED51;--accent-ink:#0C110C;--body:#CEDBC7;--andon:#F2C14E;--bad:#FF8A73;
+ color:var(--ink);background:radial-gradient(120% 90% at 50% 110%,#1d3a17 0%,#0d1a0c 45%,#070d07 100%)!important}
+.bl h1,.bl h2,.bl h3{color:var(--ink)!important}
+.bl .bl-q{background:linear-gradient(180deg,rgba(12,17,12,.97),rgba(12,17,12,.9))!important}
+.bl .bl-core{background:#0C110C!important}
+.bl .bl-flash{background:rgba(12,17,12,.95)!important;border-color:#F2C14E!important}
+.bl .bl-foot{color:#F2C14E!important}
+.bl .bl-pz{background:rgba(206,219,199,.08)!important}
+.bl .btn{color:var(--accent-ink)}
+.bl .btn.ghost{background:rgba(18,27,18,.42)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+.bl .ast,.bl .at{color:#F1F5EE!important}.bl .an{color:rgba(241,245,238,.75)!important}
+.pf .pfan{color:#FFC9BD!important}
+.fc[aria-pressed=true] .mono{color:#FFFFFF!important;opacity:.85}
+input[type=checkbox],input[type=radio]{accent-color:#078B64;color-scheme:light}
+.vthumb .vsrc{color:#FFFFFF!important;opacity:1!important;font-weight:600;font-size:.72rem;background:rgba(0,0,0,.42);padding:3px 8px;border-radius:6px;line-height:1.35;text-shadow:none}.vthumb .vplay{color:#fff;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}

@@ -1,0 +1,7 @@
+__pycache__/
+src/_build_*_run.py
+src/index.html
+src/index_v3.html
+src/index_v4.html
+.env
+*.local.js

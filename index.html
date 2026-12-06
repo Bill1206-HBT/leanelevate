@@ -1087,6 +1087,13 @@ nav>button[aria-current=page]{background:transparent;color:var(--accent);box-sha
 .path{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 @media(max-width:1100px){.path{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:900px){.path{grid-template-columns:1fr!important}}
+/* admin KPI tiles: light cards on the light theme */
+.g5kpi.admk{background:var(--line);border-color:var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(16,44,37,.05)}
+.g5kpi.admk>div{background:#fff;padding:16px 18px}
+.g5kpi.admk b{color:var(--deep);font-size:1.7rem;font-weight:700;line-height:1.1;margin-bottom:4px}
+.g5kpi.admk span{color:var(--ink-2);font-size:.82rem;font-weight:500}
+.g5kpi.admk b.lbbad{color:#C2410C!important}
+.g5kpi.admk>div:last-child b{color:var(--accent)}
 /* ---- contrast fixes for the light themes (V3/V4) ---- */
 .ff.back{background:linear-gradient(135deg,#0E3B2E 0%,#145C45 100%)!important;border-color:transparent!important}
 .ff.back p{color:#FFFFFF!important}.ff.back .mono{color:#9FD9BE!important}

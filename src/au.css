@@ -55,3 +55,7 @@ body.au-gate nav[aria-label=Main]>*:not(.brand){visibility:hidden}
 nav[aria-label=Main] .brand,nav[aria-label=Main]>button{white-space:nowrap}
 .auout{display:grid;place-items:center;width:30px;height:30px;padding:0}
 .admpg span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.admact{flex-wrap:nowrap}
+
+/* when Employee ID / Department are hidden */
+.admr:not(:has(.admdep)){grid-template-columns:minmax(0,1.8fr) 84px minmax(0,1.2fr) 84px 300px}
+@media(max-width:900px){.admr:not(:has(.admdep)){grid-template-columns:minmax(0,1fr) auto}}

@@ -9,6 +9,6 @@
    Để trống cả hai = portal chạy chế độ mở, không cần đăng nhập.
    ========================================================= */
 window.LP_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: ""
+  supabaseUrl: "https://dkyjmsvyfgjjgwrwzwpp.supabase.co",
+  supabaseAnonKey: "sb_publishable_6xwcaY6QQRgnRf8Brhvh-g_5yQ2h8YB"
 };

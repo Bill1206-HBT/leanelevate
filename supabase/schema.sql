@@ -214,6 +214,25 @@ select p.full_name, p.email, p.emp_code, p.department, p.role, p.status,
        g.updated_at as progress_updated_at
 from public.profiles p left join public.progress g on g.user_id = p.id;
 
+-- ---------- 5. Siết quyền (khuyến nghị bảo mật Supabase) -----------------
+-- Hàm trigger không cần ai gọi trực tiếp
+revoke all on function public.handle_new_user()       from public, anon, authenticated;
+revoke all on function public.guard_profile_update()  from public, anon, authenticated;
+-- Khách chưa đăng nhập không gọi được hàm nào
+revoke all on function public.is_admin()        from public, anon;
+revoke all on function public.touch_last_seen() from public, anon;
+grant execute on function public.is_admin()        to authenticated;
+grant execute on function public.touch_last_seen() to authenticated;
+-- Cấp quyền bảng rõ ràng cho người đã đăng nhập (RLS vẫn quyết định từng dòng)
+revoke all on public.profiles, public.modules, public.module_access, public.progress, public.settings from anon;
+revoke all on public.v_learner_report from anon;
+grant select, update, delete on public.profiles      to authenticated;
+grant select, insert, update, delete on public.modules       to authenticated;
+grant select, insert, update, delete on public.module_access to authenticated;
+grant select, insert, update on public.progress      to authenticated;
+grant select, update on public.settings      to authenticated;
+grant select on public.v_learner_report to authenticated;
+
 -- =====================================================================
 --  SAU KHI ĐĂNG KÝ TÀI KHOẢN CỦA BẠN TRÊN PORTAL, chạy 1 lần để thành admin:
 --  update public.profiles set role = 'admin', status = 'active'

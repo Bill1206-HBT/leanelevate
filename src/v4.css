@@ -105,3 +105,8 @@ nav>button[aria-current=page]{background:transparent;color:var(--accent);box-sha
 .g5kpi.admk span{color:var(--ink-2);font-size:.82rem;font-weight:500}
 .g5kpi.admk b.lbbad{color:#C2410C!important}
 .g5kpi.admk>div:last-child b{color:var(--accent)}
+/* locked items on the light theme */
+.aulock{opacity:.78}
+.aulki{top:10px;right:10px;width:26px;height:26px;place-items:center;border-radius:99px;background:var(--deep);color:#fff;box-shadow:0 2px 6px rgba(16,44,37,.25);z-index:2}
+.aulki svg{width:13px;height:13px}
+.admt .admsel.lv-public{color:#067A58!important}.admt .admsel.lv-member{color:#1D4ED8!important}

@@ -59,3 +59,13 @@ nav[aria-label=Main] .brand,nav[aria-label=Main]>button{white-space:nowrap}
 /* when Employee ID / Department are hidden */
 .admr:not(:has(.admdep)){grid-template-columns:minmax(0,1.8fr) 84px minmax(0,1.2fr) 84px 300px}
 @media(max-width:900px){.admr:not(:has(.admdep)){grid-template-columns:minmax(0,1fr) auto}}
+/* access levels */
+.auin{background:var(--accent);border:1px solid var(--accent);color:#fff;font:inherit;font-size:.8rem;font-weight:600;padding:6px 14px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.auin:hover{filter:brightness(1.08)}
+.aulkrow{justify-content:center;gap:10px;margin-top:6px}
+.aulocked .aulkrow .btn{margin-top:0}
+.auback{display:block;margin:12px auto 0}
+.admsel{font:inherit;font-size:.84rem;padding:6px 28px 6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);cursor:pointer}
+.admsel.lv-public{border-color:rgba(7,139,100,.45);color:#067A58;font-weight:600}
+.admsel.lv-member{border-color:rgba(37,99,235,.35);color:#1D4ED8;font-weight:600}
+.admt input[disabled]{opacity:.3;cursor:not-allowed}

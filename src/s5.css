@@ -107,13 +107,13 @@ background:linear-gradient(rgba(206,219,199,.05) 1px,transparent 1px) 0 0/28px 2
 .g5trt{font-size:.75rem;color:var(--ink-2);margin-right:2px}
 .g5tool{display:flex;flex-direction:column;align-items:center;gap:2px;width:58px;padding:6px 4px;border-radius:10px;border:1px solid var(--line);background:rgba(206,219,199,.08);color:#dfe7da;cursor:grab;touch-action:none}
 .g5tool svg{width:28px;height:28px}.g5tool small{font-size:.68rem;color:var(--ink-2)}
-.g5tool[data-tool="cloth"] svg{color:#7CC6FE}
+
 .g5tray .g5lab{min-height:38px;padding:6px 14px;cursor:grab;touch-action:none}
 .g5ghost{position:fixed!important;z-index:100000;pointer-events:none;transform:translate(-50%,-50%) scale(1.08);box-shadow:0 10px 24px rgba(0,0,0,.5);opacity:.95}
 .g5tool.g5ghost{background:#1b2a1a}
 @media(max-width:600px){.g5tray{max-width:96%;left:2%;right:2%;justify-content:center}.g5tool{width:50px}}
-.g5tool[data-tool="cloth"] svg{color:#4FB3FF!important}
-.g5tool[data-tool="cloth"] svg path:first-child{opacity:1!important}
+
+
 .g5i.wipe{animation:g5wipe .45s}
 @keyframes g5wipe{0%{box-shadow:0 0 0 0 rgba(79,179,255,.9),0 4px 10px rgba(0,0,0,.4)}100%{box-shadow:0 0 0 14px rgba(79,179,255,0),0 4px 10px rgba(0,0,0,.4)}}
 .g5btns{width:190px;min-width:0!important;gap:8px!important}

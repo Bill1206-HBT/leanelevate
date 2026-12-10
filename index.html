@@ -686,13 +686,13 @@ background:linear-gradient(rgba(200,232,219,.05) 1px,transparent 1px) 0 0/28px 2
 .g5trt{font-size:.75rem;color:var(--ink-2);margin-right:2px}
 .g5tool{display:flex;flex-direction:column;align-items:center;gap:2px;width:58px;padding:6px 4px;border-radius:10px;border:1px solid var(--line);background:rgba(200,232,219,.08);color:#dfe7da;cursor:grab;touch-action:none}
 .g5tool svg{width:28px;height:28px}.g5tool small{font-size:.68rem;color:var(--ink-2)}
-.g5tool[data-tool="cloth"] svg{color:#7CC6FE}
+
 .g5tray .g5lab{min-height:38px;padding:6px 14px;cursor:grab;touch-action:none}
 .g5ghost{position:fixed!important;z-index:100000;pointer-events:none;transform:translate(-50%,-50%) scale(1.08);box-shadow:0 10px 24px rgba(0,0,0,.5);opacity:.95}
 .g5tool.g5ghost{background:#1b2a1a}
 @media(max-width:600px){.g5tray{max-width:96%;left:2%;right:2%;justify-content:center}.g5tool{width:50px}}
-.g5tool[data-tool="cloth"] svg{color:#4FB3FF!important}
-.g5tool[data-tool="cloth"] svg path:first-child{opacity:1!important}
+
+
 .g5i.wipe{animation:g5wipe .45s}
 @keyframes g5wipe{0%{box-shadow:0 0 0 0 rgba(79,179,255,.9),0 4px 10px rgba(0,0,0,.4)}100%{box-shadow:0 0 0 14px rgba(79,179,255,0),0 4px 10px rgba(0,0,0,.4)}}
 .g5btns{width:190px;min-width:0!important;gap:8px!important}
@@ -2892,7 +2892,7 @@ set:[["There are 12 dashed boxes numbered 1–12 on the bench: each tile’s hom
 shine:[["The tray at the top of the bench holds 4 tools: scissors, cloth, hammer, screwdriver.","Khay ở phía trên bàn có 4 dụng cụ: kéo, khăn, búa, tua vít."],["Drag the cloth onto a dirty tile and rub (2 rubs per tile). The other tools cannot clean.","Kéo chiếc khăn lên thẻ bẩn và chà (mỗi thẻ 2 lần chà). Các dụng cụ khác không lau được."],["Clean them all, or press Submit.","Lau sạch hết, hoặc bấm Nộp bài."]],
 std:[["The tray at the top holds labels. Drag the right label onto the “?” box on the left of each row. Some labels are decoys.","Khay phía trên có các nhãn. Kéo nhãn đúng thả vào ô “?” bên trái mỗi hàng. Có nhãn nhử."],["Any tile not in a box yet? Drag it into the box with the same number.","Thẻ nào chưa nằm trong ô thì kéo vào đúng ô cùng số."],["All labels on and all 12 tiles in place, or press Submit.","Đủ nhãn và đủ 12 thẻ đúng ô là xong, hoặc bấm Nộp bài."]],
 sus:[["A month passed with no checks. There are 5 problems on the bench.","Một tháng không ai kiểm tra. Trên bàn có 5 điểm sai."],["2 tiles fell out of their boxes (the empty box still shows the number): drag them back. 2 new unneeded items: tap to remove. Dirty tiles: tap to clean.","2 thẻ bị rơi ra khỏi ô (ô trống vẫn hiện số): kéo về đúng ô. 2 vật không cần mới: chạm để bỏ. Thẻ bị bẩn: chạm để lau."],["Fix all 5, or press Submit. What you miss stays for search 2.","Sửa đủ 5 điểm, hoặc bấm Nộp bài. Điểm nào sót sẽ còn ở lượt tìm 2."]]};
-var S5TOOLS=[["scis",'<path d="M6 4a3 3 0 100 6 3 3 0 000-6zM6 14a3 3 0 100 6 3 3 0 000-6zM8.5 8.5L20 19M8.5 15.5L20 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'],["cloth",'<path d="M4 6c3-2 5 1 8-1s5 1 8-1v11c-3 2-5-1-8 1s-5-1-8 1z" fill="currentColor" opacity=".9"/><path d="M4 10c3-2 5 1 8-1s5 1 8-1" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.2"/>'],["hammer",'<path d="M3.5 4h10l2.5 2.5V9h-12.5zM8.5 9h3v13h-3z" fill="currentColor"/>'],["driver",'<path d="M15.5 2.5l4 4-2.6 2.6-4-4zM12 6l4 4-7.2 7.2-3.6 1.4 1.4-3.6z" fill="currentColor"/>']];
+var S5TOOLS=[["scis",'<path d="M6 4a3 3 0 100 6 3 3 0 000-6zM6 14a3 3 0 100 6 3 3 0 000-6zM8.5 8.5L20 19M8.5 15.5L20 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'],["cloth",'<path d="M4 6c3-2 5 1 8-1s5 1 8-1v11c-3 2-5-1-8 1s-5-1-8 1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 10.5c3-2 5 1 8-1s5 1 8-1" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/>'],["hammer",'<path d="M3.5 4h10l2.5 2.5V9h-12.5zM8.5 9h3v13h-3z" fill="currentColor"/>'],["driver",'<path d="M15.5 2.5l4 4-2.6 2.6-4-4zM12 6l4 4-7.2 7.2-3.6 1.4 1.4-3.6z" fill="currentColor"/>']];
 function s5V(a){return a[S.lang==="vi"?1:0]}
 function s5L(k,o){var v=S5X[k],s=v?s5V(v):k;if(o)for(var p in o)s=s.split("{"+p+"}").join(o[p]);return s}
 function s5r(a,b){return a+Math.random()*(b-a)}

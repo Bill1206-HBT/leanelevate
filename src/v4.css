@@ -126,3 +126,16 @@ nav>button[aria-current=page]{background:transparent;color:var(--accent);box-sha
 .augfoot .aulink{padding:0;color:var(--ink-2);font-weight:500}
 .augfoot .aulink:hover{color:var(--accent)}
 .augbody{padding-bottom:0}.augfoot{margin-top:22px}.augnew{margin-top:14px}
+/* Batch or Flow: 3D view */
+.pf3d{margin:14px 0 12px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#0E3B2E}
+.pf3dbar{display:flex;align-items:center;gap:12px;padding:8px 12px;background:rgba(0,0,0,.18);color:#D2EDE2;font-size:.8rem}
+.pf3dt{font-weight:700;color:#5FE3A9;letter-spacing:.02em}
+.pf3dh{opacity:.75}
+.pf3dtg{margin-left:auto;font:inherit;font-size:.78rem;font-weight:600;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:4px 10px;cursor:pointer}
+.pf3dtg:hover{background:rgba(255,255,255,.18)}
+.pf3dc{position:relative;height:380px}
+.pf3dc canvas{display:block;width:100%!important;height:100%!important;cursor:grab}
+.pf3dc canvas:active{cursor:grabbing}
+.pf3dld{position:absolute;inset:0;display:grid;place-items:center;color:#D2EDE2;font-size:.9rem}
+.pf3d.off .pf3dc,.pf3d.off .pf3dh{display:none}
+@media(max-width:700px){.pf3dc{height:260px}.pf3dh{display:none}}

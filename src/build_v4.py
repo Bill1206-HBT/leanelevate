@@ -21,7 +21,7 @@ src=src.replace("s=open('portal_orig.html',encoding='utf-8').read()",
 src=src.replace("+open('gx.css',encoding='utf-8').read()+open('au.css',encoding='utf-8').read()\n","+recolor(open('gx.css',encoding='utf-8').read()+open('au.css',encoding='utf-8').read())+open('v4.css',encoding='utf-8').read()+open('lightfix.css',encoding='utf-8').read()\n")
 assert "open('v4.css'" in src
 # 3) V3 JS
-src=src.replace("+'\\n'+open('au.js',encoding='utf-8').read();","+'\\n'+open('au.js',encoding='utf-8').read()+'\\n'+open('v3.js',encoding='utf-8').read()+'\\n'+open('v4.js',encoding='utf-8').read()+'\\n'+open('v4content.js',encoding='utf-8').read();")
+src=src.replace("+'\\n'+open('au.js',encoding='utf-8').read();","+'\\n'+open('au.js',encoding='utf-8').read()+'\\n'+open('v3.js',encoding='utf-8').read()+'\\n'+open('v4.js',encoding='utf-8').read()+'\\n'+open('v4content.js',encoding='utf-8').read()+'\\n'+open('pf3d.js',encoding='utf-8').read();")
 assert "open('v3.js'" in src
 # 4) extra replacements (shell)
 extra=r'''('document.title=U("brand");','document.title="LeanElevate";'),

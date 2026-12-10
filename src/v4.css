@@ -139,3 +139,4 @@ nav>button[aria-current=page]{background:transparent;color:var(--accent);box-sha
 .pf3dld{position:absolute;inset:0;display:grid;place-items:center;color:#D2EDE2;font-size:.9rem}
 .pf3d.off .pf3dc,.pf3d.off .pf3dh{display:none}
 @media(max-width:700px){.pf3dc{height:260px}.pf3dh{display:none}}
+.pf.lb.has3d .lbscene{display:none}

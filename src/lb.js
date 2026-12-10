@@ -16,7 +16,7 @@ whyS:["You can only balance a line you have measured. Time each work step as it 
 whyT:["Takt time is the pace the customer needs: available time ÷ customer demand.","Takt time là nhịp mà khách hàng cần: thời gian làm việc ÷ nhu cầu khách hàng."],
 whyB:["Move work so that every station is at or below takt, with as few operators as possible.","Chuyển công việc để mọi trạm bằng hoặc thấp hơn takt, với ít người nhất có thể."],
 lap:["Record","Ghi"],edge:["There is no station on that side.","Không có trạm nào ở phía đó."],stTot:["Measured","Tổng đo"],since:["since last record","từ lần ghi trước"],freed:["{n} operator freed for improvement work","{n} người được giải phóng để làm cải tiến"],lapKey:["Key: Space = Record","Phím: Space = Ghi"],now:["Now","Đang làm"],st:["Station {n}","Trạm {n}"],sw:["Stopwatch","Đồng hồ bấm giờ"],you:["You","Bạn đo"],std:["Actual","Thực tế"],el:["Work step","Thao tác"],
-sAccH:["{a} of 12 steps timed within ±15%.","Bấm đúng {a}/12 thao tác (sai số trong ±15%)."],sTip:["Press Record the moment a bar fills and the next step starts.","Bấm Ghi ngay lúc thanh chạy đầy và thao tác tiếp theo bắt đầu."],sNote:["For balancing we use the standard time: the average of many cycles.","Khi cân bằng, ta dùng thời gian chuẩn: trung bình của nhiều chu kỳ đo."],
+sAccH:["{a} of 12 steps timed Perfect or Good.","{a}/12 thao tác được bấm Hoàn hảo hoặc Tốt."],sTip:["Watch the green zone at the end of each bar and press as the bar reaches it.","Canh vùng xanh ở cuối mỗi thanh và bấm đúng lúc thanh chạm tới."],sNote:["For balancing we use the standard time: the average of many cycles.","Khi cân bằng, ta dùng thời gian chuẩn: trung bình của nhiều chu kỳ đo."],
 tData:["Available time per shift: 7.5 hours = 27,000 s. Customer demand: 900 flashlights per shift.","Thời gian làm việc mỗi ca: 7,5 giờ = 27.000 s. Nhu cầu khách: 900 đèn mỗi ca."],tQ:["What is the takt time?","Takt time là bao nhiêu?"],tWrong:["Not quite. Takt = available time ÷ demand = 27,000 ÷ 900.","Chưa đúng. Takt = thời gian làm việc ÷ nhu cầu = 27.000 ÷ 900."],
 tOk:["Takt time = 27,000 s ÷ 900 = 30 s. One flashlight must leave the line every 30 seconds.","Takt time = 27.000 s ÷ 900 = 30 s. Cứ 30 giây phải có một đèn rời chuyền."],tTries:["Correct on try {n}.","Đúng ở lần thử thứ {n}."],
 takt:["Takt {t} s","Takt {t} s"],total:["Total","Tổng"],over:["over takt","vượt takt"],empty:["Empty station","Trạm trống"],rem:["Remove station","Bỏ trạm"],add:["+ Add station","+ Thêm trạm"],
@@ -31,17 +31,27 @@ les:["What you practised","Bạn vừa thực hành gì"],l1:["Measure first: ba
 r3:["Excellent! A balanced line that meets takt.","Xuất sắc! Chuyền cân bằng và đáp ứng takt."],r2:["Good. The line works, but could be tighter.","Tốt. Chuyền đã chạy được, nhưng còn có thể gọn hơn."],r1:["Keep going! Some stations still cannot keep up.","Cố lên! Vẫn còn trạm không theo kịp."],
 src:["Steps: S1–S5 hold 12 work steps for one flashlight.","Gồm 12 thao tác lắp một đèn pin, chia cho các trạm."],
 d1:["Watch the bar fill…","Xem thanh chạy…"],d2:["…press Record as the step ends","…bấm Ghi khi thao tác kết thúc"],d3:["Station 2 is over takt (red line)","Trạm 2 vượt takt (đường đỏ)"],d4:["Move its first step to Station 1 with ◀","Chuyển thao tác đầu của nó sang Trạm 1 bằng ◀"],d5:["Empty a station, then remove it","Làm trống một trạm rồi bỏ trạm đó"],
-again:["Play again","Chơi lại"],ct:["Cycle time: {t} s","Cycle time: {t} s"]
+again:["Play again","Chơi lại"],
+j_perfect:["Perfect!","Hoàn hảo!"],j_good:["Good","Tốt"],j_bad:["Bad","Lệch"],j_miss:["Missed","Lỡ nhịp"],j_early:["Too early","Bấm sớm quá"],
+j_late:["late","trễ"],j_soon:["early","sớm"],jRes:["Result","Đánh giá"],
+cd:["Get ready…","Chuẩn bị…"],
+tally:["Perfect {p} · Good {g} · Bad {b} · Missed {m}","Hoàn hảo {p} · Tốt {g} · Lệch {b} · Lỡ nhịp {m}"],ct:["Cycle time: {t} s","Cycle time: {t} s"]
 };
 var LBSTEPS={
-study:[["The line runs one cycle, station by station. The step being done fills up as a bar.","Chuyền chạy một chu kỳ, lần lượt từng trạm. Thao tác đang làm hiện thành thanh chạy dần."],["Each time a step finishes and the next one starts, press Record (Space). The stopwatch notes the time of that step.","Mỗi khi một thao tác xong và thao tác kế tiếp bắt đầu, bấm Ghi (phím Space). Đồng hồ sẽ ghi lại thời gian của thao tác đó."],["12 steps in total. Then compare your times with the actual times.","Tổng cộng 12 thao tác. Xong sẽ so sánh thời gian bạn đo với thực tế."]],
+study:[["The line runs one cycle, station by station. The step being worked on fills up as a yellow bar.","Chuyền chạy một chu kỳ, lần lượt từng trạm. Thao tác đang làm hiện thành thanh vàng chạy dần."],["Press Record (Space) the moment the bar reaches the green zone at its end: that is when the step finishes and the next one starts.","Bấm Ghi (phím Space) đúng lúc thanh chạm vùng xanh ở cuối: đó là lúc thao tác kết thúc và thao tác kế tiếp bắt đầu."],["Every press is rated Perfect, Good or Bad. Wait too long and the step counts as Missed. 12 steps in total.","Mỗi lần bấm được chấm Hoàn hảo, Tốt hoặc Lệch. Chờ quá lâu thì tính là Lỡ nhịp. Tổng cộng 12 thao tác."]],
 takt:[["Read the shift time and the customer demand.","Đọc thời gian làm việc mỗi ca và nhu cầu của khách."],["Takt time = available time ÷ demand.","Takt time = thời gian làm việc ÷ nhu cầu."],["Pick the right answer.","Chọn đáp án đúng."]],
 bal:[["The chart (Yamazumi) stacks the work steps of each station. The red dashed line is the takt: 30 s.","Biểu đồ Yamazumi xếp chồng các thao tác của từng trạm. Đường đỏ nét đứt là takt: 30 s."],["Use ◀ ▶ on a step to move it to the station next door. Only the first or last step of a station can move, so the order stays right.","Bấm ◀ ▶ trên thao tác để chuyển sang trạm bên cạnh. Chỉ chuyển được thao tác đầu hoặc cuối của trạm để giữ đúng thứ tự."],["Goal: every station ≤ 30 s with as few operators as possible. Empty a station to remove it. Press Submit when done.","Mục tiêu: mọi trạm ≤ 30 s với ít người nhất. Làm trống một trạm thì có thể bỏ trạm đó. Xong bấm Nộp bài."]]};
+var LBJ={perfect:.8,good:1.8,bad:3.2};
+function lJudge(err){var a=Math.abs(err);return a<=LBJ.perfect?"perfect":a<=LBJ.good?"good":"bad"}
+function lPop(k,err){var p=document.getElementById("lbpop"),ar=document.getElementById("lbarea");if(!p||!ar)return;
+ p.className="lbpop";void p.offsetWidth;p.innerHTML='<b>'+lL("j_"+k)+'</b>'+(err!=null&&k!=="miss"&&k!=="early"?'<small>'+(Math.abs(err)<.05?'±0.0 s':(err>0?'+':'−')+Math.abs(err).toFixed(1)+' s '+lL(err>0?"j_late":"j_soon"))+'</small>':'');
+ p.style.top=(ar.offsetTop+Math.min(ar.offsetHeight*.42,260))+"px";p.className="lbpop on k-"+k;
+ LB.flash={k:k,until:performance.now()+260}}
 function lV(a){return a[S.lang==="vi"?1:0]}
 function lL(k,o){var v=LBX[k],s=v?lV(v):k;if(o)for(var p in o)s=s.split("{"+p+"}").join(o[p]);return s}
-function lNew(){LB={si:0,ph:"study",intro:true,live:false,res:null,runs:{},st:JSON.parse(JSON.stringify(LBINIT)),laps:[],tTries:0}}
+function lNew(){LB={si:0,ph:"study",intro:true,live:false,res:null,runs:{},st:JSON.parse(JSON.stringify(LBINIT)),laps:[],jud:[],tTries:0}}
 function lbOpen(){var st=document.getElementById("gstage");if(!st)return;if(!LB)lNew();
- st.innerHTML='<div class="pf lb"><div class="pftop"><div class="pfst" id="lbst"></div><div class="pfclk" id="lbclk"></div></div><div class="card pfcard" id="lbcard"></div><div class="pfctl" id="lbctl"></div><div class="lbarea" id="lbarea"></div><div class="pfmsg" id="lbmsg"></div></div>';lDraw()}
+ st.innerHTML='<div class="pf lb"><div class="pftop"><div class="pfst" id="lbst"></div><div class="pfclk" id="lbclk"></div></div><div class="card pfcard" id="lbcard"></div><div class="pfctl" id="lbctl"></div><div class="lbarea" id="lbarea"></div><div class="pfmsg" id="lbmsg"></div><div class="lbpop" id="lbpop" aria-live="polite"></div></div>';lDraw()}
 function lStop(){if(LB&&LB.tm){clearInterval(LB.tm);LB.tm=null}}
 function lDraw(){if(!document.getElementById("lbcard"))return;lTop();lCard();lCtl();lArea()}
 function lTop(){var a=document.getElementById("lbst");a.innerHTML=["f1","f2","f3","f4"].map(function(k,i){return '<span class="'+(LB.intro?'':i===LB.si?'on':i<LB.si?'dn':'')+'">'+(i+1)+' · '+lL(k)+'</span>'}).join("");lClock()}
@@ -54,7 +64,7 @@ function lCard(){var c=document.getElementById("lbcard"),p=LB.ph,h="",btn="";
  var H={study:"hS",takt:"hT",bal:"hB"}[p],W={study:"whyS",takt:"whyT",bal:"whyB"}[p];h='<h3>'+lL(H)+'</h3><p class="g5why">'+lL(W)+'</p>';
  if(LB.res)h+='<p class="sup">'+lL("seeRes")+'</p>';
  else if(p==="takt"){}
- else if(!LB.live){h+=lSteps(p);btn='<div class="g5btns"><button class="btn g5go" data-lb="go">'+LBPLAY+lL("go")+'</button><button class="btn ghost g5demo" data-lb="demo">'+LBDEMO+lL("demo")+'</button></div>'}
+ else if(!LB.live){h+=lSteps(p)+(p==="study"?'<div class="lbleg"><span class="k-perfect">'+lL("j_perfect")+'</span><span class="k-good">'+lL("j_good")+'</span><span class="k-bad">'+lL("j_bad")+'</span><span class="k-miss">'+lL("j_miss")+'</span></div>':'');btn='<div class="g5btns"><button class="btn g5go" data-lb="go">'+LBPLAY+lL("go")+'</button><button class="btn ghost g5demo" data-lb="demo">'+LBDEMO+lL("demo")+'</button></div>'}
  else h+='<p class="sup">'+(p==="study"?lL("lapKey"):lV(LBSTEPS.bal[1]))+'</p>';
  c.innerHTML='<div>'+h+'</div>'+btn}
 function lCtl(){var c=document.getElementById("lbctl");if(LB.intro||LB.demo){c.innerHTML="";return}var B=function(a,l,cl){return '<button class="btn '+(cl||'ghost')+' sm" data-lb="'+a+'">'+l+'</button>'};
@@ -76,16 +86,23 @@ function lStudyView(){var e=lSim(),C=lCum(),cur=LB.live?C.findIndex(function(x){
  var since=LB.live?((performance.now()-(LB.lastLap||LB.t0))/1000/LBK):0,h=lScene(curSt>=0?curSt:(LB.live?4:0))+'<div class="lbline">';
  LBINIT.forEach(function(st,si){var act=si===curSt,tot=0,any=false;h+='<div class="lbst'+(act?' on':'')+'"><div class="lbsth"><b>'+lL("st",{n:si+1})+'</b>'+(act?'<span class="lbsw2">⏱ '+since.toFixed(1)+' s</span>':'')+'</div>';
   st.forEach(function(ei){var start=ei?C[ei-1]:0,p=LB.live?Math.max(0,Math.min(1,(e-start)/LBEL[ei][1])):0,done=LB.live&&e>=C[ei],r=LB.laps[ei];if(r!=null){tot+=r;any=true}
-   h+='<div class="lbel'+(ei===cur?' cur':'')+(done?' done':'')+'"><span>'+lV(LBEL[ei][0])+'</span><b>'+(r!=null?r.toFixed(1)+' s':'—')+'</b><i style="width:'+(p*100)+'%"></i></div>'});
+   var jd=LB.jud[ei],zw=Math.min(45,LBJ.perfect*2/LBEL[ei][1]*100);
+   h+='<div class="lbel'+(ei===cur?' cur':'')+(done?' done':'')+(jd?' j-'+jd:'')+'"><span>'+lV(LBEL[ei][0])+'</span><b>'+(jd==="miss"?lL("j_miss"):r!=null?r.toFixed(1)+' s':'—')+(jd&&jd!=="miss"?' <em class="lbjd">'+lL("j_"+jd).replace("!","")+'</em>':'')+'</b><i style="width:'+(p*100)+'%"></i>'+(ei===cur&&jd==null?'<u class="lbz" style="width:'+zw+'%"></u>':'')+'</div>'});
   h+='<div class="lbtot">'+lL("stTot")+': <b>'+(any?tot.toFixed(1)+' s':'—')+'</b></div></div>'});
- h+='</div><div class="lbswb"><button class="btn lblap" data-lba="lap" '+(LB.live&&!LB.demo?'':'disabled')+'>⏱ '+lL("lap")+' <small>(Space)</small></button></div>';return h}
-function lLap(){if(LB.ph!=="study"||!LB.live)return;if(LB.laps.length>=12)return;var now=performance.now(),prev=LB.lastLap||LB.t0;LB.laps.push((now-prev)/1000/LBK);LB.lastLap=now;lArea()}
+ var fl=LB.flash&&performance.now()<LB.flash.until?' hit k-'+LB.flash.k:'';
+ if(LB.live&&e<0)h+='<div class="lbcd"><span>'+lL("cd")+'</span><b>'+Math.ceil(-e*LBK)+'</b></div>';
+ h+='</div><div class="lbswb"><button class="btn lblap'+fl+'" data-lba="lap" '+(LB.live&&!LB.demo&&e>=0?'':'disabled')+'>⏱ '+lL("lap")+' <small>(Space)</small></button></div>';return h}
+function lLap(){if(LB.ph!=="study"||!LB.live)return;var i=LB.laps.length;if(i>=12)return;var e=lSim();if(e<0)return;var C=lCum(),err=e-C[i];
+ if(err<-LBJ.bad){lPop("early");lArea();return}
+ var now=performance.now(),prev=LB.lastLap||LB.t0,k=lJudge(err);LB.laps.push((now-prev)/1000/LBK);LB.jud.push(k);LB.lastLap=now;lPop(k,err);lArea()}
+function lMiss(i){var C=lCum();LB.laps.push(null);LB.jud.push("miss");LB.lastLap=LB.t0+C[i]*LBK*1000;lPop("miss")}
 function lTick(){if(!LB||!document.getElementById("lbarea")){lStop();return}if(LB.ph!=="study"||!LB.live)return;var e=lSim(),C=lCum();
  if(LB.demo){var i=LB.laps.length;if(i<3&&e>=C[i]+.15)lLap();if(i>=3&&!LB.dEnd){LB.dEnd=1;var c=document.getElementById("lbcapt");if(c)c.textContent=lL("demoEnd");setTimeout(function(){lDemo(true)},1600)}var c2=document.getElementById("lbcapt");if(c2&&i<3)c2.textContent=lL(e<C[i]-.8?"d1":"d2")}
- if(e>=C[11]+2.5){lEndStudy();return}lClock();lArea()}
-function lEndStudy(){lStop();LB.live=false;var ok=0,rows=LBEL.map(function(el,i){var r=LB.laps[i],a=el[1],good=r!=null&&Math.abs(r-a)<=Math.max(a*.15,1);if(good)ok++;return {n:el[0],r:r,a:a,g:good}});
+ var n=LB.laps.length;if(!LB.demo&&n<12&&e>C[n]+LBJ.bad)lMiss(n);
+ if(LB.laps.length>=12&&!LB.endAt)LB.endAt=e+1.6;if((LB.endAt&&e>=LB.endAt)||e>=C[11]+LBJ.bad+1.5){LB.endAt=0;lEndStudy();return}lClock();lArea()}
+function lEndStudy(){lStop();LB.live=false;var ok=0,T={perfect:0,good:0,bad:0,miss:0},rows=LBEL.map(function(el,i){var r=LB.laps[i],a=el[1],j=LB.jud[i]||"miss",good=j==="perfect"||j==="good";T[j]++;if(good)ok++;return {n:el[0],r:r,a:a,g:good,j:j}});
  var stars=ok>=10?3:ok>=7?2:1,cls=["","low","mid","ok"][stars],pr=Math.floor(Math.random()*3);LB.runs.study={ok:ok,stars:stars};
- LB.res=function(){return '<div class="g5rate '+cls+'"><span class="g5rs">'+[1,2,3].map(function(i){return '<i class="'+(i<=stars?'on':'')+'">★</i>'}).join("")+'</span><b>'+(stars===3?lV(LBX.praise[pr]):stars===2?lL("almost"):lL("notyet"))+'</b><span>'+lL("sAccH",{a:ok})+'</span></div><table class="g5ct lbtab"><thead><tr><th>'+lL("el")+'</th><th>'+lL("you")+'</th><th>'+lL("std")+'</th><th></th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td>'+lV(r.n)+'</td><td>'+(r.r!=null?r.r.toFixed(1)+' s':'—')+'</td><td>'+r.a+' s</td><td class="'+(r.g?'g5up':'g5dn')+'">'+(r.g?'✓':'✗')+'</td></tr>'}).join("")+'</tbody></table>'+(stars<3?'<p class="g5ins g5tip">'+lL("sTip")+'</p>':'')+'<p class="g5ins g5nx">'+lL("sNote")+'</p>'};lDraw()}
+ LB.res=function(){return '<div class="g5rate '+cls+'"><span class="g5rs">'+[1,2,3].map(function(i){return '<i class="'+(i<=stars?'on':'')+'">★</i>'}).join("")+'</span><b>'+(stars===3?lV(LBX.praise[pr]):stars===2?lL("almost"):lL("notyet"))+'</b><span>'+lL("sAccH",{a:ok})+'</span><span class="lbtally">'+lL("tally",{p:T.perfect,g:T.good,b:T.bad,m:T.miss})+'</span></div><table class="g5ct lbtab"><thead><tr><th>'+lL("el")+'</th><th>'+lL("you")+'</th><th>'+lL("std")+'</th><th>'+lL("jRes")+'</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td>'+lV(r.n)+'</td><td>'+(r.r!=null?r.r.toFixed(1)+' s':'—')+'</td><td>'+r.a+' s</td><td><span class="lbjt k-'+r.j+'">'+lL("j_"+r.j).replace("!","")+'</span></td></tr>'}).join("")+'</tbody></table>'+(stars<3?'<p class="g5ins g5tip">'+lL("sTip")+'</p>':'')+'<p class="g5ins g5nx">'+lL("sNote")+'</p>'};lDraw()}
 /* takt */
 function lTaktView(){var opts=[["45","45 s"],["30","30 s"],["33","33 s"],["0.03","0,03 s"]];return '<div class="card lbtakt"><p><b>'+lL("tData")+'</b></p><h4>'+lL("tQ")+'</h4><div class="lbopts">'+opts.map(function(o){return '<button class="btn ghost lbopt" data-lbt="'+o[0]+'">'+o[1]+'</button>'}).join("")+'</div></div>'}
 function lTakt(v){if(LB.ph!=="takt"||LB.res)return;LB.tTries++;if(v!=="30"){lMsg(lL("tWrong"));var b=document.querySelector('[data-lbt="'+v+'"]');if(b){b.classList.add("bad");b.disabled=true}return}
@@ -118,8 +135,8 @@ function lArea(){var a=document.getElementById("lbarea");if(!a)return;var p=LB.p
  if(LB.intro)h=lScene(0)+lYama(LBINIT,false);else if(p==="study")h=lStudyView();else if(p==="takt")h=lTaktView();else if(p==="bal")h=lBalView();
  a.className="lbarea"+(LB.res?" hasres":"");a.innerHTML=h;
  if(LB.res){var o=document.createElement("div");o.className="g5rov pfrov";o.innerHTML='<div class="g5rbox"><span class="g5rt">'+lL("resT")+' · '+lL({study:"hS",takt:"hT",bal:"hB"}[p])+'</span>'+LB.res()+'<div class="row"><button class="btn" data-lb="next">'+lL("cont")+' →</button><button class="btn ghost" data-lb="retry">'+lL("retry")+'</button>'+(LB.si>0?'<button class="btn ghost" data-lb="back">'+lL("back")+'</button>':'')+'</div></div>';a.appendChild(o)}}
-function lGo(){if(LB.live||LB.res)return;LB.live=true;if(LB.ph==="study"){LB.laps=[];LB.lastLap=0;LB.t0=performance.now();lStop();LB.tm=setInterval(lTick,80)}var a=document.getElementById("lbarea");if(a&&a.getBoundingClientRect().bottom>window.innerHeight&&a.scrollIntoView)a.scrollIntoView({behavior:"smooth",block:"center"});lDraw()}
-function lReset(){lDemo(true);lStop();LB.live=false;LB.res=null;delete LB.runs[LB.ph];if(LB.ph==="study"){LB.laps=[];LB.t0=0}if(LB.ph==="takt")LB.tTries=0;if(LB.ph==="bal"){LB.st=JSON.parse(JSON.stringify(LBINIT));LB.moves=0}}
+function lGo(){if(LB.live||LB.res)return;LB.live=true;if(LB.ph==="study"){LB.laps=[];LB.jud=[];LB.endAt=0;LB.lastLap=0;LB.t0=performance.now()+(LB.demo?600:3000);lStop();LB.tm=setInterval(lTick,80)}var a=document.getElementById("lbarea");if(a&&a.getBoundingClientRect().bottom>window.innerHeight&&a.scrollIntoView)a.scrollIntoView({behavior:"smooth",block:"center"});lDraw()}
+function lReset(){lDemo(true);lStop();LB.live=false;LB.res=null;delete LB.runs[LB.ph];if(LB.ph==="study"){LB.laps=[];LB.jud=[];LB.t0=0}if(LB.ph==="takt")LB.tTries=0;if(LB.ph==="bal"){LB.st=JSON.parse(JSON.stringify(LBINIT));LB.moves=0}}
 function lNext(){if(LB.live)return;LB.si=Math.min(3,LB.si+1);LB.ph=LBSEQ[LB.si];LB.res=null;lReset();lDraw()}
 function lBack(){lDemo(true);if(LB.si===0){if(LB.res){lReset();lDraw()}else lMsg(lL("noBack"));return}LB.si--;LB.ph=LBSEQ[LB.si];lReset();lDraw()}
 function lSubmit(){if(!LB.live)return;if(LB.ph==="study")lEndStudy();else if(LB.ph==="bal")lEndBal()}
@@ -132,7 +149,7 @@ function lCmp(){var b=LB.runs.bal;if(!b)return '<div><h3>'+lL("hC")+'</h3></div>
  '<div class="g5mini">'+ph.map(function(x){return '<span>'+lL(x[0])+' <b>'+(x[1]?'★'.repeat(x[1].stars):'—')+'</b></span>'}).join("")+'</div>'+
  '<h4>'+lL("les")+'</h4><ul class="g5les">'+["l1","l2","l3","l4"].map(function(k,i){return '<li><b>'+(i+1)+'</b><span>'+lL(k)+'</span></li>'}).join("")+'</ul>'+
  '<div class="row"><button class="btn" data-lb="newg">'+lL("again")+'</button><button class="btn ghost" data-lb="back">'+lL("back")+'</button><button class="btn ghost" data-gv="">'+U("gm_back")+'</button></div></div>'}
-function lDemo(stop){if(stop){if(!LB||!LB.demo)return;LB.demo=false;LB.dEnd=0;(LB.dT||[]).forEach(clearTimeout);var c=document.querySelector(".lbcap");if(c)c.remove();lStop();LB.live=false;LB.res=null;if(LB.ph==="study"){LB.laps=[];LB.t0=0}if(LB.ph==="bal")LB.st=JSON.parse(JSON.stringify(LBINIT));lDraw();return}
+function lDemo(stop){if(stop){if(!LB||!LB.demo)return;LB.demo=false;LB.dEnd=0;(LB.dT||[]).forEach(clearTimeout);var c=document.querySelector(".lbcap");if(c)c.remove();lStop();LB.live=false;LB.res=null;if(LB.ph==="study"){LB.laps=[];LB.jud=[];LB.t0=0}if(LB.ph==="bal")LB.st=JSON.parse(JSON.stringify(LBINIT));lDraw();return}
  if(!LB||LB.live||LB.res||LB.intro)return;LB.demo=true;LB.dT=[];var cap=document.createElement("div");cap.className="g5cap pfcap lbcap";cap.innerHTML='<span id="lbcapt"></span><button class="btn ghost sm" data-lb="demostop">'+lL("demoStop")+'</button>';document.querySelector(".lb").appendChild(cap);lGo();
  if(LB.ph==="bal"){var say=function(k,t){LB.dT.push(setTimeout(function(){var c=document.getElementById("lbcapt");if(c)c.textContent=lL(k)},t))},act=function(f,t){LB.dT.push(setTimeout(function(){if(LB&&LB.demo)f()},t))};
   say("d3",300);say("d4",2400);act(function(){lMove("L",1)},3800);say("demoEnd",5600);act(function(){lDemo(true)},7600)}}

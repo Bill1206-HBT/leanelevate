@@ -140,3 +140,5 @@ nav>button[aria-current=page]{background:transparent;color:var(--accent);box-sha
 .pf3d.off .pf3dc,.pf3d.off .pf3dh{display:none}
 @media(max-width:700px){.pf3dc{height:260px}.pf3dh{display:none}}
 .pf.lb.has3d .lbscene{display:none}
+.lbarea:empty,.smarea:empty,.pfline:empty{display:none}
+.pfmsg{opacity:0;visibility:hidden;transition:transform .25s,opacity .2s,visibility 0s .25s}.pfmsg.on{opacity:1;visibility:visible;transition:transform .25s,opacity .2s}

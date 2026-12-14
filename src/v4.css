@@ -168,8 +168,10 @@ nav>button[aria-current=page]{background:transparent;color:var(--accent);box-sha
  .pf:not(.lb).has3d>.pf3d .pf3dc{min-height:190px}
  /* Cut the changeover: 3D beside the job list */
  .pf.sm.has3d{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
- .pf.sm.has3d>.pfcard{grid-column:1;grid-row:2}
- .pf.sm.has3d>.pfctl{grid-column:2;grid-row:2;justify-content:flex-end;align-self:center}
+ .pf.sm.has3d>.pftop{grid-column:1;grid-row:1}
+ .pf.sm.has3d>.pfctl{grid-column:2;grid-row:1;justify-content:flex-end;align-self:center}
+ .pf.sm.has3d>.pfcard{grid-column:1/-1;grid-row:2}
+ .pf.sm.has3d .pfclk{display:none}
  .pf.sm.has3d>.pf3d{grid-column:1;grid-row:3}
  .pf.sm.has3d>.pf3d .pf3dc{min-height:280px}
  .pf.sm.has3d>.smarea{grid-column:2;grid-row:3;padding:10px}

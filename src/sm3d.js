@@ -74,7 +74,7 @@ function m3Init(){var host=document.getElementById("sm3dc");if(!host||!window.TH
  cv.addEventListener("pointerup",function(){drag=null});cv.addEventListener("pointercancel",function(){drag=null});
  M3.ro=new ResizeObserver(function(){var s=M3.state;if(!s)return;var w=s.host.clientWidth,h=s.host.clientHeight;if(!w||!h)return;s.R.setSize(w,h);s.cam.aspect=w/h;s.cam.updateProjectionMatrix();m3Cam()});M3.ro.observe(host);
  M3.raf=requestAnimationFrame(m3Loop)}
-function m3Cam(){var s=M3.state;if(!s)return;var asp=s.cam.aspect||2.4,d=s.dist*Math.max(1,2.3/asp);s.cam.position.set(Math.sin(s.az)*Math.cos(s.el)*d+.4,Math.sin(s.el)*d,Math.cos(s.az)*Math.cos(s.el)*d);s.cam.lookAt(.4,1.55,0)}
+function m3Cam(){var s=M3.state;if(!s)return;var asp=s.cam.aspect||2.4,d=s.dist*Math.max(1,2.6/asp);s.cam.position.set(Math.sin(s.az)*Math.cos(s.el)*d+.4,Math.sin(s.el)*d,Math.cos(s.az)*Math.cos(s.el)*d);s.cam.lookAt(.4,1.55,0)}
 function m3Dispose(){if(M3.raf)cancelAnimationFrame(M3.raf);M3.raf=null;if(M3.ro){M3.ro.disconnect();M3.ro=null}var s=M3.state;if(s){try{s.R.dispose();s.R.forceContextLoss&&s.R.forceContextLoss()}catch(e){}}M3.state=null}
 function m3Lab(key,text,pos,opt){var s=M3.state,sv=P3.state;P3.state=s;var r=p3SetLabel(s.labels,key,text,pos,opt);P3.state=sv;r.position.copy(pos);r.visible=true;return r}
 function m3Ease(a,b,k){return a+(b-a)*k}

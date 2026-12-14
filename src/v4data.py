@@ -307,6 +307,7 @@ case(id="me-elecmetal-hoshin-2022",sector="mfg",date="2022-04-26",source="Planet
    H[3][1],"Chiến lược chỉ chuyển động khi mọi người thấy công việc của mình gắn với nó thế nào. Mỗi thách thức một A3, mỗi A3 một người phụ trách, và lãnh đạo biết hỏi, biết giúp thay vì ra lệnh sẽ biến kế hoạch năm thành việc giải quyết vấn đề hằng ngày.",[])]),
 ]
 CASES+=NEW
+exec(open('v4cases2.py',encoding='utf-8').read());CASES+=NEW3
 
 LIB=[
  dict(t=("A3 Report (Lean Lexicon)","A3 Report (Lean Lexicon)"),src="Lean Enterprise Institute",k=("Glossary entry","Mục thuật ngữ"),u="https://www.lean.org/lexicon-terms/a3-report/",m=["m4"],
@@ -361,6 +362,8 @@ def js():
             'if(typeof LIB!=="undefined")LIB.push(\n'+lib+');\n'
             'if(typeof STATIC_NEWS!=="undefined")STATIC_NEWS.push.apply(STATIC_NEWS,'+json.dumps(CASES,ensure_ascii=False).replace('</','<\\/')+');\n'+GROUPS_JS+STAGES_JS)
 
+
+LIB+=LIB3
 
 GROUPS_JS=r'''
 /* ---- V4: library readings grouped by topic ---- */

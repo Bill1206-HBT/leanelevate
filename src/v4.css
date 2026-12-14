@@ -144,3 +144,78 @@ nav>button[aria-current=page]{background:transparent;color:var(--accent);box-sha
 .pfmsg{opacity:0;visibility:hidden;transition:transform .25s,opacity .2s,visibility 0s .25s}.pfmsg.on{opacity:1;visibility:visible;transition:transform .25s,opacity .2s}
 
 .pf.lb.sm.has3d .smscene{display:none}
+
+/* ---------- compact play layout ---------- */
+#main:has(#gstage)>.backbar,#main:has(#gstage)>.pagehead{display:none}
+#main:has(#gstage){padding-top:14px}
+.pf3dc{height:clamp(200px,34vh,320px)}
+.pf3dc canvas{position:absolute;inset:0}
+.pf3dbar{padding:6px 12px}
+@media(min-width:980px){
+ .pf.has3d{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:start;gap:10px 14px}
+ .pf.has3d>*{grid-column:1/-1}
+ .pf.has3d>.pftop{grid-column:1/-1;grid-row:1;min-height:0}
+ .pf.has3d>.pfcard{grid-column:1;grid-row:2;padding:12px 14px}
+ .pf.has3d>.pfctl{grid-column:1;grid-row:3;align-self:start}
+ .pf.has3d>.pf3d{grid-column:2;grid-row:2/span 2;margin:0;align-self:stretch;display:flex;flex-direction:column}
+ .pf.has3d>.pf3d .pf3dc{flex:1;height:auto;min-height:210px}
+ .pf.has3d>.pfline,.pf.has3d>.lbarea{grid-row:4;min-height:0}
+ .pf.has3d>.pfline{padding-top:38px}
+ .pf.has3d .pfclk b{font-size:1.6rem}
+ .pf.has3d .pfempty{min-height:40px}
+ .pf.has3d .pfbtn .btn{min-height:40px;padding:6px 10px}
+ .pf.has3d>.pfline{padding-bottom:8px}
+ .pf:not(.lb).has3d>.pf3d .pf3dc{min-height:190px}
+ /* Cut the changeover: 3D beside the job list */
+ .pf.sm.has3d{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+ .pf.sm.has3d>.pfcard{grid-column:1;grid-row:2}
+ .pf.sm.has3d>.pfctl{grid-column:2;grid-row:2;justify-content:flex-end;align-self:center}
+ .pf.sm.has3d>.pf3d{grid-column:1;grid-row:3}
+ .pf.sm.has3d>.pf3d .pf3dc{min-height:280px}
+ .pf.sm.has3d>.smarea{grid-column:2;grid-row:3;padding:10px}
+ .pf.sm.has3d .smlive{grid-template-columns:minmax(0,1fr);gap:8px}
+ .pf.sm.has3d .smclk{flex-direction:row;flex-wrap:wrap;align-items:center;padding:8px 12px;gap:6px 12px}
+ .pf.sm.has3d .smclk>b{margin-left:auto;font-size:1.5rem}
+ .pf.sm.has3d .smsbar{flex-basis:100%;height:10px}
+ .pf.sm.has3d .smstate{flex-basis:100%;padding:5px 10px}
+ .pf.sm.has3d .smacts{gap:5px}
+ .pf.sm.has3d .smact{min-height:40px;padding:6px 12px}
+ .pf.sm.has3d .smrun{min-height:42px}
+ .pf.sm.has3d .smchw{margin:0}
+}
+@media(min-width:980px) and (max-height:700px){
+ .pf.has3d{gap:8px 12px}
+ .pf.has3d .pfcard{padding:8px 12px;gap:6px 12px}
+ .pf.has3d>.pf3d .pf3dc,.pf:not(.lb).has3d>.pf3d .pf3dc{min-height:170px}
+ .pf.sm.has3d>.pf3d .pf3dc{min-height:240px}
+ .pf.sm.has3d .smact{min-height:34px;padding:4px 12px}
+ .pf.sm.has3d .smrun{min-height:38px}
+ .pf.sm.has3d .smh{display:none}
+ .pf.has3d>.pfline{padding-top:34px}
+}
+@media(min-width:980px){
+ /* Cut the changeover · Part 2: layout picture + timeline on the left, the job list on the right */
+ .smarea:has(> .smsep){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px 16px;align-items:start}
+ .smarea:has(> .smsep)>*{grid-column:1}
+ .smarea:has(> .smsep)>.smsep{grid-column:2;grid-row:1/span 3;margin:0}
+ .smarea:has(> .smsep)>.smscene{margin:0}
+ .smarea:has(> .smsep)>.g5kpi{margin:0}
+ .smarea:has(> .smsep)>.smgt{margin-top:4px}
+ .smarea:has(> .smsep) .smcard{padding:6px 10px}
+ /* Part 3: smaller layout picture */
+ .smarea:has(> .smq)>.smscene{max-height:150px}
+ /* Line balancing: shorter Yamazumi while the 3D view is on */
+ .pf.has3d .lbyz:not(.sm){height:clamp(190px,32vh,320px)}
+ .pf.has3d .lbarea .g5kpi>div{padding:6px 12px}
+}
+@media(min-width:980px){
+ .smarea:has(> .smq)>.smscene{display:none}
+ .pf.has3d .lbarea:has(> .lbyz){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}
+ .pf.has3d .lbarea:has(> .lbyz)>*{grid-column:1/-1}
+ .pf.has3d .lbarea:has(> .lbyz)>.lbadd{grid-column:2;grid-row:4;margin:0}
+ .pf.has3d .lbarea:has(> .lbyz)>.g5crit{grid-column:1;grid-row:4;margin:0}
+ .pf.has3d .lbarea .g5kpi span{font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+ .pf.has3d .lbarea .g5kpi b{font-size:1.05rem}
+ .pf.has3d .lbyz:not(.sm){height:clamp(200px,30vh,320px);margin-bottom:50px}
+}
+@media(max-width:700px){.pf3dc{height:210px}}

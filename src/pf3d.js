@@ -19,7 +19,7 @@ function p3Load(cb){if(window.THREE){cb();return}if(P3.loading){P3.cbs.push(cb);
 function p3Mount(){var line=document.getElementById("pfline");if(!line||!p3GL())return;var old=document.getElementById("pf3d");if(old)old.remove();
  var w=document.createElement("div");w.id="pf3d";w.className="pf3d"+(P3.on?"":" off");
  w.innerHTML='<div class="pf3dbar"><span class="pf3dt">'+p3L("t3")+'</span><span class="pf3dh">'+p3L("drag")+'</span><button class="pf3dtg" data-p3="tg">'+p3L(P3.on?"hide":"show")+'</button></div><div class="pf3dc" id="pf3dc"><div class="pf3dld">'+p3L("load")+'</div></div>';
- line.parentNode.insertBefore(w,line);
+ line.parentNode.insertBefore(w,line);var rt=line.closest(".pf");if(rt)rt.classList.toggle("has3d",P3.on);
  if(P3.on)p3Load(p3Init)}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-p3="tg"]');if(!b)return;P3.on=!P3.on;try{localStorage.setItem("le_pf3d",P3.on?"1":"0")}catch(x){}
  p3Dispose();p3Mount()});
@@ -80,7 +80,7 @@ function p3Init(){var host=document.getElementById("pf3dc");if(!host||!window.TH
  cv.addEventListener("pointerup",function(){drag=null});cv.addEventListener("pointercancel",function(){drag=null});
  P3.ro=new ResizeObserver(function(){var s=P3.state;if(!s)return;var w=s.host.clientWidth,h=s.host.clientHeight;if(!w||!h)return;s.R.setSize(w,h);s.cam.aspect=w/h;s.cam.updateProjectionMatrix();p3Cam()});P3.ro.observe(host);
  P3.raf=requestAnimationFrame(p3Loop)}
-function p3Cam(){var s=P3.state;if(!s)return;var asp=s.cam.aspect||2.4,d=s.dist*Math.max(1,2.3/asp);s.cam.position.set(Math.sin(s.az)*Math.cos(s.el)*d,Math.sin(s.el)*d,Math.cos(s.az)*Math.cos(s.el)*d);s.cam.lookAt(0,.7,.2)}
+function p3Cam(){var s=P3.state;if(!s)return;var asp=s.cam.aspect||2.4,d=s.dist*Math.max(.8,2.3/asp);s.cam.position.set(Math.sin(s.az)*Math.cos(s.el)*d,Math.sin(s.el)*d,Math.cos(s.az)*Math.cos(s.el)*d);s.cam.lookAt(0,.7,.2)}
 function p3Dispose(){if(P3.raf)cancelAnimationFrame(P3.raf);P3.raf=null;if(P3.ro){P3.ro.disconnect();P3.ro=null}var s=P3.state;if(s){try{s.R.dispose();s.R.forceContextLoss&&s.R.forceContextLoss()}catch(e){}}P3.state=null}
 
 /* where each die should be, from the game state */

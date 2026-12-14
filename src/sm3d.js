@@ -17,7 +17,7 @@ function m3Show(){return !!SM&&(SM.intro||SM.ph==="old"||SM.ph==="new")}
 function m3Mount(){var area=document.getElementById("smarea");if(!area||!p3GL())return;var old=document.getElementById("sm3d");if(old)old.remove();
  var w=document.createElement("div");w.id="sm3d";w.className="pf3d"+(M3.on?"":" off");
  w.innerHTML='<div class="pf3dbar"><span class="pf3dt">'+p3L("t3")+'</span><span class="pf3dh">'+p3L("drag")+'</span><button class="pf3dtg" data-m3="tg">'+p3L(M3.on?"hide":"show")+'</button></div><div class="pf3dc" id="sm3dc"><div class="pf3dld">'+p3L("load")+'</div></div>';
- area.parentNode.insertBefore(w,area);var r=document.querySelector(".pf.lb.sm");if(r)r.classList.toggle("has3d",M3.on);w.style.display=m3Show()?"":"none";
+ area.parentNode.insertBefore(w,area);var r=document.querySelector(".pf.lb.sm");if(r)r.classList.toggle("has3d",M3.on&&m3Show());w.style.display=m3Show()?"":"none";
  if(M3.on)p3Load(m3Init)}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-m3="tg"]');if(!b)return;M3.on=!M3.on;try{localStorage.setItem("le_sm3d",M3.on?"1":"0")}catch(x){}m3Dispose();m3Mount()});
 function m3Mat(c,o){o=o||{};o.color=c;if(o.roughness==null)o.roughness=.65;return new THREE.MeshStandardMaterial(o)}
@@ -80,7 +80,7 @@ function m3Lab(key,text,pos,opt){var s=M3.state,sv=P3.state;P3.state=s;var r=p3S
 function m3Ease(a,b,k){return a+(b-a)*k}
 function m3Loop(){var s=M3.state;if(!s)return;if(!document.body.contains(s.host)||!SM||view!=="games"||GV!=="sm"){m3Dispose();return}
  M3.raf=requestAnimationFrame(m3Loop);var now=performance.now(),dt=Math.min(.05,(now-s.last)/1000);s.last=now;s.t+=dt;
- var wrap=document.getElementById("sm3d"),show=m3Show();if(wrap)wrap.style.display=show?"":"none";if(!show)return;
+ var wrap=document.getElementById("sm3d"),show=m3Show();if(wrap){wrap.style.display=show?"":"none";wrap.parentNode.classList.toggle("has3d",show)}if(!show)return;
  var T=THREE,k=1-Math.exp(-dt*7),isNew=SM.ph==="new"&&!SM.intro,g=SM.intro?null:SM.g,mode=isNew?"new":"old",E=smEls();
  s.drawer.visible=!isNew;s.board.visible=isNew;s.lev.visible=isNew;
  /* machine state */
@@ -119,3 +119,9 @@ function m3Loop(){var s=M3.state;if(!s)return;if(!document.body.contains(s.host)
   m3Lab("now",smV(E[cur.i].n),new T.Vector3(s.wx,3.12,1.05),{bg:"rgba(242,193,78,.95)",fg:"#14202B",h:.46})}else if(s.labels.now)s.labels.now.visible=false;
  s.R.render(s.scene,s.cam)}
 setTimeout(function(){if(typeof smOpen!=="function"||smOpen._m3)return;var so=smOpen;smOpen=function(){m3Dispose();var r=so.apply(this,arguments);m3Mount();return r};smOpen._m3=1},0);
+
+/* ---------- play layout: bring the whole game into view when a run starts ---------- */
+function gFit(root){if(!root)return;var nav=document.querySelector("nav"),nh=nav?nav.getBoundingClientRect().height:0,r=root.getBoundingClientRect();
+ if(r.top<nh||r.bottom>window.innerHeight+2)window.scrollTo({top:Math.max(0,window.scrollY+r.top-nh-8),behavior:"smooth"})}
+/* when a new part opens, bring the game frame up under the menu */
+setTimeout(function(){[["smNextPh",".pf.lb.sm"],["smBack",".pf.lb.sm"],["lNext",".pf.lb"],["lBack",".pf.lb"],["pNext",".pf"],["pBack",".pf"]].forEach(function(x){var f=window[x[0]];if(typeof f!=="function"||f._gf)return;var w=function(){var r=f.apply(this,arguments);setTimeout(function(){gFit(document.querySelector(x[1]))},60);return r};w._gf=1;window[x[0]]=w})},0);

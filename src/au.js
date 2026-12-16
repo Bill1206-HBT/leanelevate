@@ -59,7 +59,7 @@ function auLoad(){var sb=AU.sb,id=AU.user.id;
   if(AU.prof)sb.rpc("touch_last_seen").then(function(){},function(){})})}
 function auAdmin(){return !!(AU.prof&&AU.prof.role==="admin"&&AU.prof.status==="active")}
 /* access levels: public (anyone) · member (signed in) · granted (opened per person). Fallback if the table cannot be read: */
-var AU_LV={intro:"public",waste:"public",g_s5:"public",g_pf:"public",g_lb:"public",g_blast:"public",g_match:"public",g_cards:"public",g_sm:"member"};
+var AU_LV={intro:"public",waste:"public",g_s5:"public",g_pf:"public",g_lb:"public",g_blast:"public",g_match:"public",g_cards:"public",g_sm:"member",g_gw:"member"};
 function auItem(id){return AU.mods.filter(function(x){return x.id===id})[0]||null}
 function auLv(id){var m=auItem(id);return m&&m.access?m.access:(AU_LV[id]||"granted")}
 function auMember(){return !!(AU.user&&AU.prof&&AU.prof.status==="active")}
@@ -91,7 +91,7 @@ function auLogin(){var t=AU.tab,h='';
   (t==="up"?'<form data-auform="up">'+auField("au_nm","name","text","name")+(AU_EMP_FIELDS?'<div class="au2">'+auField("au_ec","emp","text","off")+auField("au_dp","dept","text","organization-title")+'</div>':'')+auField("au_em","email","email","email")+auField("au_pw","pass2","password","new-password")+'<button class="btn" type="submit">'+auL("up_b")+'</button></form>'
   :'<form data-auform="in">'+auField("au_em","email","email","email")+auField("au_pw","pass","password","current-password")+'<button class="btn" type="submit">'+auL("in_b")+'</button></form><button class="aulink" data-autab="fg">'+auL("fg_l")+'</button>')}
  auShell(h+'<p class="aumsg'+(AU.msg?' on':'')+'" role="status">'+auE(AU.msg)+'</p>'+(AU.recovery?'':'<button class="aulink auback" data-au="close">'+auL("back_site")+'</button>'))}
-function k2(g){return {s5:"g5_t",pf:"pf_t",lb:"lb_t",sm:"sm_t",blast:"gb_t",match:"gm_t",cards:"gf_t"}[g]||"gm_h"}
+function k2(g){return {gw:"gw_t",s5:"g5_t",pf:"pf_t",lb:"lb_t",sm:"sm_t",blast:"gb_t",match:"gm_t",cards:"gf_t"}[g]||"gm_h"}
 function auLockPage(k){var g=k==="g",back=g?'<button class="btn ghost" data-gv="">'+auL("back_games")+'</button>':'<button class="btn ghost" data-go="modules">'+auL("lock_back")+'</button>';
  if(!AU.user){var nm="";try{if(g){nm=U(k2(AU.retGV))}else{var mm=MODS.filter(function(x){return x.id===view})[0];if(mm)nm=mcode(mm)+' · '+T(mm.t)}}catch(x){}
   document.body.classList.remove("au-gate");

@@ -18,10 +18,10 @@ def recolor(css):
 src=src.replace("s=open('portal_orig.html',encoding='utf-8').read()",
 "s=open('portal_orig.html',encoding='utf-8').read()\nimport re as _re\nfrom build_v3_lib import recolor\ns=_re.sub(r'<style>([\\s\\S]*?)</style>',lambda m:'<style>'+recolor(m.group(1))+'</style>',s)")
 # 2) games CSS untouched; hub/footer/auth CSS recolored; then the V3 theme on top
-src=src.replace("+open('gx.css',encoding='utf-8').read()+open('au.css',encoding='utf-8').read()\n","+recolor(open('gx.css',encoding='utf-8').read()+open('au.css',encoding='utf-8').read())+open('v4.css',encoding='utf-8').read()+open('lightfix.css',encoding='utf-8').read()\n")
+src=src.replace("+open('gx.css',encoding='utf-8').read()+open('au.css',encoding='utf-8').read()\n","+recolor(open('gx.css',encoding='utf-8').read()+open('au.css',encoding='utf-8').read())+open('v4.css',encoding='utf-8').read()+open('lightfix.css',encoding='utf-8').read()+open('gw.css',encoding='utf-8').read()\n")
 assert "open('v4.css'" in src
 # 3) V3 JS
-src=src.replace("+'\\n'+open('au.js',encoding='utf-8').read();","+'\\n'+open('au.js',encoding='utf-8').read()+'\\n'+open('v3.js',encoding='utf-8').read()+'\\n'+open('v4.js',encoding='utf-8').read()+'\\n'+open('v4content.js',encoding='utf-8').read()+'\\n'+open('pf3d.js',encoding='utf-8').read()+'\\n'+open('lb3d.js',encoding='utf-8').read()+open('sm3d.js',encoding='utf-8').read();")
+src=src.replace("+'\\n'+open('au.js',encoding='utf-8').read();","+'\\n'+open('au.js',encoding='utf-8').read()+'\\n'+open('v3.js',encoding='utf-8').read()+'\\n'+open('v4.js',encoding='utf-8').read()+'\\n'+open('v4content.js',encoding='utf-8').read()+'\\n'+open('pf3d.js',encoding='utf-8').read()+'\\n'+open('lb3d.js',encoding='utf-8').read()+open('sm3d.js',encoding='utf-8').read()+'\\n'+open('gw.js',encoding='utf-8').read();")
 assert "open('v3.js'" in src
 # 4) extra replacements (shell)
 extra=r'''('document.title=U("brand");','document.title="LeanElevate";'),

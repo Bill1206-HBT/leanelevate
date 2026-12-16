@@ -1,7 +1,7 @@
 /* ---------- Games hub: two sections + dashboard showcase ---------- */
-var GSIM=["s5","pf","lb","sm"];
-function gIcon(id,k){return id==="s5"?S5IC:id==="pf"?PFIC:id==="lb"?LBIC:id==="sm"?SMIC:ic(k,30)}
-function gSimList(d){return [["s5","g5_t","g5_d","gs_m_s5",d.best.s5!=null?(d.best.s5/10).toFixed(1)+' s':''],["pf","pf_t","pf_d","gs_m_pf",d.best.pf!=null?(d.best.pf/10).toFixed(1)+' s':''],["lb","lb_t","lb_d","gs_m_lb",''],["sm","sm_t","sm_d","gs_m_sm",d.best.sm!=null?(d.best.sm/10).toFixed(1)+' s':'']]}
+var GSIM=["gw","s5","pf","lb","sm"];
+function gIcon(id,k){return id==="gw"?GWIC:id==="s5"?S5IC:id==="pf"?PFIC:id==="lb"?LBIC:id==="sm"?SMIC:ic(k,30)}
+function gSimList(d){return [["gw","gw_t","gw_d","gs_m_gw",d.best.gw!=null?d.best.gw+' '+U("gb_score").toLowerCase():''],["s5","g5_t","g5_d","gs_m_s5",d.best.s5!=null?(d.best.s5/10).toFixed(1)+' s':''],["pf","pf_t","pf_d","gs_m_pf",d.best.pf!=null?(d.best.pf/10).toFixed(1)+' s':''],["lb","lb_t","lb_d","gs_m_lb",''],["sm","sm_t","sm_d","gs_m_sm",d.best.sm!=null?(d.best.sm/10).toFixed(1)+' s':'']]}
 function gMemList(d){return [["blast","gb_t","gb_d","",d.best["blast:"+GMTOP]!=null?d.best["blast:"+GMTOP]+' '+U("gb_score").toLowerCase():'',"rocket"],["match","gm_t","gm_d","",d.best["match:"+GMTOP]!=null?(d.best["match:"+GMTOP]/10).toFixed(1)+' s':'',"pair"],["cards","gf_t","gf_d","",gPool(GMTOP).filter(function(x){return d.fk[x.id]}).length+' / '+gPool(GMTOP).length+' '+U("gf_known"),"cards"]]}
 var GART={
 s5:function(){var s='',i,ms=[[22,22,-18],[64,54,24],[40,74,8],[96,16,-30],[110,66,14],[14,58,30],[80,36,-8],[128,32,20]];ms.forEach(function(m,j){s+='<g transform="translate('+m[0]+','+m[1]+') rotate('+m[2]+')"><rect width="24" height="24" rx="5" fill="'+(j%3?'#7CC6FE':'#F2C14E')+'" opacity=".9"/><text x="12" y="17" text-anchor="middle" font-size="12" font-weight="800" fill="#14202B">'+(j*5%12+1)+'</text></g>'});
@@ -29,8 +29,8 @@ function renderGames(){stopBlast();var d=gmData(),sim=GSIM.indexOf(GV)>=0;
  var h='<div class="pagehead"><h1>'+U("gm_h")+'</h1><p>'+U("gm_i")+'</p></div>';
  if(!GV){h+='<section class="gsec"><div class="gsech"><span class="gnum">1</span><div><h2>'+U("gs_sim")+'</h2><p>'+U("gs_simd")+'</p></div></div><div class="ggrid g2">'+gSimList(d).map(function(x){return gTile(x,true)}).join("")+'</div></section>'+
   '<section class="gsec"><div class="gsech"><span class="gnum">2</span><div><h2>'+U("gs_mem")+'</h2><p>'+U("gs_memd")+'</p></div></div>'+topicChips()+'<div class="ggrid">'+gMemList(d).map(function(x){return gTile(x,false)}).join("")+'</div></section>';main.innerHTML=h;return}
- h+=(sim?'':topicChips())+'<div class="gbar"><button class="btn ghost sm" data-gv="">← '+U("gm_back")+'</button><b>'+U(GV==="sm"?"sm_t":GV==="lb"?"lb_t":GV==="pf"?"pf_t":GV==="s5"?"g5_t":GV==="blast"?"gb_t":GV==="match"?"gm_t":"gf_t")+'</b></div><div id="gstage"></div>';
- main.innerHTML=h;if(GV==="sm")smOpen();else if(GV==="lb")lbOpen();else if(GV==="pf")pfOpen();else if(GV==="s5")s5Open();else if(GV==="blast")blastIntro();else if(GV==="match")startMatch();else startCards()}
+ h+=(sim?'':topicChips())+'<div class="gbar"><button class="btn ghost sm" data-gv="">← '+U("gm_back")+'</button><b>'+U(GV==="gw"?"gw_t":GV==="sm"?"sm_t":GV==="lb"?"lb_t":GV==="pf"?"pf_t":GV==="s5"?"g5_t":GV==="blast"?"gb_t":GV==="match"?"gm_t":"gf_t")+'</b></div><div id="gstage"></div>';
+ main.innerHTML=h;if(GV==="gw")gwOpen();else if(GV==="sm")smOpen();else if(GV==="lb")lbOpen();else if(GV==="pf")pfOpen();else if(GV==="s5")s5Open();else if(GV==="blast")blastIntro();else if(GV==="match")startMatch();else startCards()}
 function dashGames(){var p=document.querySelector("#main ol.path");if(!p)return;var d=gmData(),L=gSimList(d).filter(function(x){return x[0]!=="lb"});
  p.insertAdjacentHTML("afterend",'<div class="sec2" id="dgames"><div><span class="eyebrow2"><i></i>'+U("hg_k")+'</span><h2>'+U("hg_t")+'</h2><p>'+U("hg_d")+'</p></div><button class="morel" data-go="games">'+U("hg_all")+' →</button></div><div class="ggrid g3 dgrid">'+L.map(function(x){return gTile(x,true,"data-dgv")}).join("")+'</div>')}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-dgv]");if(!b||view!=="dashboard")return;e.stopPropagation();GV=b.dataset.dgv||null;GDECK=null;go("games")},true);

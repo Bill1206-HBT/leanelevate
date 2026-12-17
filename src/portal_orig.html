@@ -1998,7 +1998,7 @@ function vidList(){return VID.filter(function(v){return lbf==="all"||v.m.indexOf
 function vidLib(){var l=vidList();return (vopen?l:l.slice(0,VSHOW)).map(vcard).join("")}
 function vidMore(){var n=vidList().length;if(n<=VSHOW)return "";return '<div class="vmore"><button class="btn ghost" data-vmore="1">'+(vopen?U("v_less"):U("v_more")+' ('+(n-VSHOW)+')')+'</button></div>'}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-glo],[data-totop],[data-vmore]");if(!t)return;
- if(t.dataset.glo){var a=t.dataset.glo.split(":");go(a[0]);lsi[a[0]]=+a[1];(a[0]==="intro"?renderIntro:a[0]==="waste"?renderWaste:renderGen)();setTimeout(function(){var el=document.getElementById("lsn");if(el&&el.scrollIntoView)el.scrollIntoView({block:"start"})},60);return}
+ if(t.dataset.glo){var a=t.dataset.glo.split(":");go(a[0]);if(typeof auCan==="function"&&typeof AU!=="undefined"&&AU.on&&!auCan(a[0]))return;lsi[a[0]]=+a[1];(a[0]==="intro"?renderIntro:a[0]==="waste"?renderWaste:renderGen)();setTimeout(function(){var el=document.getElementById("lsn");if(el&&el.scrollIntoView)el.scrollIntoView({block:"start"})},60);return}
  if(t.dataset.totop){window.scrollTo({top:0,behavior:"smooth"});return}
  if(t.dataset.vmore){var y=window.scrollY;vopen=!vopen;renderLib();window.scrollTo(0,y)}});
 function YT(id,m,t,src,len,d){return {m:m,t:t,src:src,len:len,u:"https://www.youtube.com/watch?v="+id,d:d}}

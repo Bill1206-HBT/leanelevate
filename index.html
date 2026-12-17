@@ -1279,7 +1279,9 @@ nav>button[aria-current=page]{background:transparent;color:var(--accent);box-sha
 input[type=checkbox],input[type=radio]{accent-color:#078B64;color-scheme:light}
 .vthumb .vsrc{color:#FFFFFF!important;opacity:1!important;font-weight:600;font-size:.72rem;background:rgba(0,0,0,.42);padding:3px 8px;border-radius:6px;line-height:1.35;text-shadow:none}.vthumb .vplay{color:#fff;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
 /* ---------- Gemba Walk v2 (white cards on a dark stage) ---------- */
-.ggrid.g2 .gtile[data-gv="gw"]{grid-column:1/-1}
+.ggrid.gsimg .gtile[data-gv="gw"]{grid-column:span 2}
+@media(max-width:900px){.ggrid.gsimg .gtile[data-gv="gw"]{grid-column:auto}}
+.lbody p,.lbody li{max-width:none}
 .gw2{position:relative;display:grid;gap:12px;padding:14px;border-radius:18px;background:#0B1F19;color:#0F172A;font-size:15px;line-height:1.5}
 .gw2 *{box-sizing:border-box}
 .gw2 h2,.gw2 h3,.gw2 h4{color:#0F172A;margin:0 0 8px;line-height:1.25}
@@ -1442,6 +1444,7 @@ input[type=checkbox],input[type=radio]{accent-color:#078B64;color-scheme:light}
 .gwtoast.on{transform:translate(-50%,0)}.gwtoast.bad{border-color:#F87171}
 @media(max-width:700px){.gwmap{min-width:760px}.gw2{padding:8px;gap:8px}.gwc{padding:14px}.gwsc{min-width:640px;max-height:none}.gwscw{overflow-x:auto}.gwopts.g2{grid-template-columns:1fr}.gwmodc{padding:14px}.gwpc{min-width:0;flex:1 1 140px}}
 .gw2>*,#gwview{min-width:0}.gwscw{max-width:100%;overflow-x:auto}
+.gtile p,.gsech p{max-width:none}
 </style>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJhIiB4MT0iMCIgeTE9IjEiIHgyPSIxIiB5Mj0iMCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMDc4QjY0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzVDNThBIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImIiIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzNUM1OEEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM5QkUzNkEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDcpIj48cGF0aCBkPSJNOC41IDFIMTdMMTAuOSAyNEg0MUwzOSAzMkgwWiIgZmlsbD0idXJsKCNhKSIvPjxwYXRoIGQ9Ik0xOS42IDFINDcuNUw0NS42IDhIMTcuN1oiIGZpbGw9InVybCgjYikiLz48cGF0aCBkPSJNMTYuOSAxMi41SDQyTDQwLjEgMTkuNUgxNVoiIGZpbGw9InVybCgjYikiLz48L2c+PC9zdmc+Cg==">
 <link rel="alternate icon" type="image/png" href="favicon-32.png">
@@ -2871,7 +2874,7 @@ function vidList(){return VID.filter(function(v){return lbf==="all"||v.m.indexOf
 function vidLib(){var l=vidList();return (vopen?l:l.slice(0,VSHOW)).map(vcard).join("")}
 function vidMore(){var n=vidList().length;if(n<=VSHOW)return "";return '<div class="vmore"><button class="btn ghost" data-vmore="1">'+(vopen?U("v_less"):U("v_more")+' ('+(n-VSHOW)+')')+'</button></div>'}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-glo],[data-totop],[data-vmore]");if(!t)return;
- if(t.dataset.glo){var a=t.dataset.glo.split(":");go(a[0]);lsi[a[0]]=+a[1];(a[0]==="intro"?renderIntro:a[0]==="waste"?renderWaste:renderGen)();setTimeout(function(){var el=document.getElementById("lsn");if(el&&el.scrollIntoView)el.scrollIntoView({block:"start"})},60);return}
+ if(t.dataset.glo){var a=t.dataset.glo.split(":");go(a[0]);if(typeof auCan==="function"&&typeof AU!=="undefined"&&AU.on&&!auCan(a[0]))return;lsi[a[0]]=+a[1];(a[0]==="intro"?renderIntro:a[0]==="waste"?renderWaste:renderGen)();setTimeout(function(){var el=document.getElementById("lsn");if(el&&el.scrollIntoView)el.scrollIntoView({block:"start"})},60);return}
  if(t.dataset.totop){window.scrollTo({top:0,behavior:"smooth"});return}
  if(t.dataset.vmore){var y=window.scrollY;vopen=!vopen;renderLib();window.scrollTo(0,y)}});
 function YT(id,m,t,src,len,d){return {m:m,t:t,src:src,len:len,u:"https://www.youtube.com/watch?v="+id,d:d}}
@@ -3942,11 +3945,11 @@ function gArt(id){return '<svg class="gart" viewBox="0 0 320 120" aria-hidden="t
 function gTile(x,sim,attr){var id=x[0];return '<button class="card gcard gtile" '+(attr||'data-gv')+'="'+id+'"><div class="gartw">'+gArt(id)+'<span class="gsimk'+(sim?'':' k')+'">'+U(sim?"gs_simk":"gs_memk")+'</span></div><div class="gsb"><div class="gsh"><span class="gic mini">'+gIcon(id,x[5])+'</span><h3>'+U(x[1])+'</h3></div><p>'+U(x[2])+'</p><span class="gfoot"><span class="sup">'+(x[3]?U(x[3]):'')+(x[4]?(x[3]?' · ':'')+(id==="cards"?'':U("gm_best")+': ')+x[4]:'')+'</span><span class="lnk">'+U("gm_play")+' →</span></span></div></button>'}
 function renderGames(){stopBlast();var d=gmData(),sim=GSIM.indexOf(GV)>=0;
  var h='<div class="pagehead"><h1>'+U("gm_h")+'</h1><p>'+U("gm_i")+'</p></div>';
- if(!GV){h+='<section class="gsec"><div class="gsech"><span class="gnum">1</span><div><h2>'+U("gs_sim")+'</h2><p>'+U("gs_simd")+'</p></div></div><div class="ggrid g2">'+gSimList(d).map(function(x){return gTile(x,true)}).join("")+'</div></section>'+
+ if(!GV){h+='<section class="gsec"><div class="gsech"><span class="gnum">1</span><div><h2>'+U("gs_sim")+'</h2><p>'+U("gs_simd")+'</p></div></div><div class="ggrid g3 gsimg">'+gSimList(d).map(function(x){return gTile(x,true)}).join("")+'</div></section>'+
   '<section class="gsec"><div class="gsech"><span class="gnum">2</span><div><h2>'+U("gs_mem")+'</h2><p>'+U("gs_memd")+'</p></div></div>'+topicChips()+'<div class="ggrid">'+gMemList(d).map(function(x){return gTile(x,false)}).join("")+'</div></section>';main.innerHTML=h;return}
  h+=(sim?'':topicChips())+'<div class="gbar"><button class="btn ghost sm" data-gv="">← '+U("gm_back")+'</button><b>'+U(GV==="gw"?"gw_t":GV==="sm"?"sm_t":GV==="lb"?"lb_t":GV==="pf"?"pf_t":GV==="s5"?"g5_t":GV==="blast"?"gb_t":GV==="match"?"gm_t":"gf_t")+'</b></div><div id="gstage"></div>';
  main.innerHTML=h;if(GV==="gw")gwOpen();else if(GV==="sm")smOpen();else if(GV==="lb")lbOpen();else if(GV==="pf")pfOpen();else if(GV==="s5")s5Open();else if(GV==="blast")blastIntro();else if(GV==="match")startMatch();else startCards()}
-function dashGames(){var p=document.querySelector("#main ol.path");if(!p)return;var d=gmData(),L=gSimList(d).filter(function(x){return x[0]!=="lb"});
+function dashGames(){var p=document.querySelector("#main ol.path");if(!p)return;var d=gmData(),L=gSimList(d).filter(function(x){return x[0]!=="lb"}).slice(0,3);
  p.insertAdjacentHTML("afterend",'<div class="sec2" id="dgames"><div><span class="eyebrow2"><i></i>'+U("hg_k")+'</span><h2>'+U("hg_t")+'</h2><p>'+U("hg_d")+'</p></div><button class="morel" data-go="games">'+U("hg_all")+' →</button></div><div class="ggrid g3 dgrid">'+L.map(function(x){return gTile(x,true,"data-dgv")}).join("")+'</div>')}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-dgv]");if(!b||view!=="dashboard")return;e.stopPropagation();GV=b.dataset.dgv||null;GDECK=null;go("games")},true);
 UI.gs_mem=B("Lean knowledge games","Ôn tập kiến thức Lean");UI.gs_memk=B("Knowledge","Kiến thức");UI.gs_memd=B("Quick rounds on the concepts, tools and principles from the modules. Pick a topic, then a game.","Ôn nhanh khái niệm, công cụ và nguyên tắc Lean trong các module. Chọn chủ đề rồi chọn trò chơi.");
@@ -4114,6 +4117,7 @@ function auAfter(){var nav=document.querySelector("nav[aria-label=Main]");if(!na
  auDeco()}
 function auDeco(){if(!AU.on||auAdmin())return;var mark=function(b,id){if(auCan(id))return;b.classList.add("aulock");if(!b.querySelector(".aulki")){var i=document.createElement("span");i.className="aulki";i.innerHTML=AULK;b.appendChild(i)}};
  Array.prototype.forEach.call(document.querySelectorAll("#main [data-open]"),function(b){mark(b,b.dataset.open)});
+ Array.prototype.forEach.call(document.querySelectorAll("#main [data-glo]"),function(b){mark(b,b.dataset.glo.split(":")[0])});
  Array.prototype.forEach.call(document.querySelectorAll("#main [data-gv],#main [data-dgv]"),function(b){var g=b.dataset.gv||b.dataset.dgv;if(g)mark(b,"g_"+g)})}
 /* ---- admin ---- */
 function auNum(n){return n==null?0:n}

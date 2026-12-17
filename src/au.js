@@ -121,6 +121,7 @@ function auAfter(){var nav=document.querySelector("nav[aria-label=Main]");if(!na
  auDeco()}
 function auDeco(){if(!AU.on||auAdmin())return;var mark=function(b,id){if(auCan(id))return;b.classList.add("aulock");if(!b.querySelector(".aulki")){var i=document.createElement("span");i.className="aulki";i.innerHTML=AULK;b.appendChild(i)}};
  Array.prototype.forEach.call(document.querySelectorAll("#main [data-open]"),function(b){mark(b,b.dataset.open)});
+ Array.prototype.forEach.call(document.querySelectorAll("#main [data-glo]"),function(b){mark(b,b.dataset.glo.split(":")[0])});
  Array.prototype.forEach.call(document.querySelectorAll("#main [data-gv],#main [data-dgv]"),function(b){var g=b.dataset.gv||b.dataset.dgv;if(g)mark(b,"g_"+g)})}
 /* ---- admin ---- */
 function auNum(n){return n==null?0:n}

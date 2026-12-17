@@ -1,5 +1,7 @@
 /* ---------- Gemba Walk v2 (white cards on a dark stage) ---------- */
-.ggrid.g2 .gtile[data-gv="gw"]{grid-column:1/-1}
+.ggrid.gsimg .gtile[data-gv="gw"]{grid-column:span 2}
+@media(max-width:900px){.ggrid.gsimg .gtile[data-gv="gw"]{grid-column:auto}}
+.lbody p,.lbody li{max-width:none}
 .gw2{position:relative;display:grid;gap:12px;padding:14px;border-radius:18px;background:#0B1F19;color:#0F172A;font-size:15px;line-height:1.5}
 .gw2 *{box-sizing:border-box}
 .gw2 h2,.gw2 h3,.gw2 h4{color:#0F172A;margin:0 0 8px;line-height:1.25}
@@ -162,3 +164,4 @@
 .gwtoast.on{transform:translate(-50%,0)}.gwtoast.bad{border-color:#F87171}
 @media(max-width:700px){.gwmap{min-width:760px}.gw2{padding:8px;gap:8px}.gwc{padding:14px}.gwsc{min-width:640px;max-height:none}.gwscw{overflow-x:auto}.gwopts.g2{grid-template-columns:1fr}.gwmodc{padding:14px}.gwpc{min-width:0;flex:1 1 140px}}
 .gw2>*,#gwview{min-width:0}.gwscw{max-width:100%;overflow-x:auto}
+.gtile p,.gsech p{max-width:none}

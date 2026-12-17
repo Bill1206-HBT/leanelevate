@@ -1279,8 +1279,8 @@ nav>button[aria-current=page]{background:transparent;color:var(--accent);box-sha
 input[type=checkbox],input[type=radio]{accent-color:#078B64;color-scheme:light}
 .vthumb .vsrc{color:#FFFFFF!important;opacity:1!important;font-weight:600;font-size:.72rem;background:rgba(0,0,0,.42);padding:3px 8px;border-radius:6px;line-height:1.35;text-shadow:none}.vthumb .vplay{color:#fff;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
 /* ---------- Gemba Walk v2 (white cards on a dark stage) ---------- */
-.ggrid.gsimg .gtile[data-gv="gw"]{grid-column:span 2}
-@media(max-width:900px){.ggrid.gsimg .gtile[data-gv="gw"]{grid-column:auto}}
+.ggrid.gsimg{grid-template-columns:repeat(6,minmax(0,1fr))}.ggrid.gsimg>.gtile{grid-column:span 2}.ggrid.gsimg>.gtile:nth-child(n+4){grid-column:span 3}
+@media(max-width:900px){.ggrid.gsimg{grid-template-columns:minmax(0,1fr)}.ggrid.gsimg>.gtile,.ggrid.gsimg>.gtile:nth-child(n+4){grid-column:auto}}
 .lbody p,.lbody li{max-width:none}
 .gw2{position:relative;display:grid;gap:12px;padding:14px;border-radius:18px;background:#0B1F19;color:#0F172A;font-size:15px;line-height:1.5}
 .gw2 *{box-sizing:border-box}

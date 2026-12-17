@@ -1,6 +1,6 @@
 /* ---------- Gemba Walk v2 (white cards on a dark stage) ---------- */
-.ggrid.gsimg .gtile[data-gv="gw"]{grid-column:span 2}
-@media(max-width:900px){.ggrid.gsimg .gtile[data-gv="gw"]{grid-column:auto}}
+.ggrid.gsimg{grid-template-columns:repeat(6,minmax(0,1fr))}.ggrid.gsimg>.gtile{grid-column:span 2}.ggrid.gsimg>.gtile:nth-child(n+4){grid-column:span 3}
+@media(max-width:900px){.ggrid.gsimg{grid-template-columns:minmax(0,1fr)}.ggrid.gsimg>.gtile,.ggrid.gsimg>.gtile:nth-child(n+4){grid-column:auto}}
 .lbody p,.lbody li{max-width:none}
 .gw2{position:relative;display:grid;gap:12px;padding:14px;border-radius:18px;background:#0B1F19;color:#0F172A;font-size:15px;line-height:1.5}
 .gw2 *{box-sizing:border-box}

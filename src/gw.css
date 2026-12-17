@@ -165,3 +165,9 @@
 @media(max-width:700px){.gwmap{min-width:760px}.gw2{padding:8px;gap:8px}.gwc{padding:14px}.gwsc{min-width:640px;max-height:none}.gwscw{overflow-x:auto}.gwopts.g2{grid-template-columns:1fr}.gwmodc{padding:14px}.gwpc{min-width:0;flex:1 1 140px}}
 .gw2>*,#gwview{min-width:0}.gwscw{max-width:100%;overflow-x:auto}
 .gtile p,.gsech p{max-width:none}
+.flipc{padding-right:28px;align-items:center}
+.flipc .ff{box-shadow:none;position:static;inset:auto;transform:none;border:0;border-radius:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:0;text-align:left;backface-visibility:visible;-webkit-backface-visibility:visible;overflow-wrap:anywhere;min-width:0;width:100%}
+.flipc .ff small{position:static;font-family:inherit;font-weight:500;font-size:.8rem;line-height:1.35;color:var(--ink-2)}
+.flipc .fbk{overflow-wrap:anywhere}
+svg [data-dg]:focus:not(:focus-visible){outline:none}
+.card p,.card li{max-width:none}

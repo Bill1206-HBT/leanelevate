@@ -1445,6 +1445,12 @@ input[type=checkbox],input[type=radio]{accent-color:#078B64;color-scheme:light}
 @media(max-width:700px){.gwmap{min-width:760px}.gw2{padding:8px;gap:8px}.gwc{padding:14px}.gwsc{min-width:640px;max-height:none}.gwscw{overflow-x:auto}.gwopts.g2{grid-template-columns:1fr}.gwmodc{padding:14px}.gwpc{min-width:0;flex:1 1 140px}}
 .gw2>*,#gwview{min-width:0}.gwscw{max-width:100%;overflow-x:auto}
 .gtile p,.gsech p{max-width:none}
+.flipc{padding-right:28px;align-items:center}
+.flipc .ff{box-shadow:none;position:static;inset:auto;transform:none;border:0;border-radius:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:0;text-align:left;backface-visibility:visible;-webkit-backface-visibility:visible;overflow-wrap:anywhere;min-width:0;width:100%}
+.flipc .ff small{position:static;font-family:inherit;font-weight:500;font-size:.8rem;line-height:1.35;color:var(--ink-2)}
+.flipc .fbk{overflow-wrap:anywhere}
+svg [data-dg]:focus:not(:focus-visible){outline:none}
+.card p,.card li{max-width:none}
 </style>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJhIiB4MT0iMCIgeTE9IjEiIHgyPSIxIiB5Mj0iMCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMDc4QjY0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzVDNThBIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImIiIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzNUM1OEEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM5QkUzNkEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDcpIj48cGF0aCBkPSJNOC41IDFIMTdMMTAuOSAyNEg0MUwzOSAzMkgwWiIgZmlsbD0idXJsKCNhKSIvPjxwYXRoIGQ9Ik0xOS42IDFINDcuNUw0NS42IDhIMTcuN1oiIGZpbGw9InVybCgjYikiLz48cGF0aCBkPSJNMTYuOSAxMi41SDQyTDQwLjEgMTkuNUgxNVoiIGZpbGw9InVybCgjYikiLz48L2c+PC9zdmc+Cg==">
 <link rel="alternate icon" type="image/png" href="favicon-32.png">
@@ -1882,10 +1888,10 @@ function diagram(k){
   ar.forEach(function(a){h+='<text x="'+a[0]+'" y="'+a[1]+'" text-anchor="middle" font-size="22" style="fill:var(--ink-2)">'+a[2]+'</text>'});
   h+='</svg>'+(cur!==undefined?'<div class="ex"><b>'+esc(T(PD[cur].n))+'</b>'+esc(T(PD[cur].d))+'</div>':'');
  }else if(k==="fish"){
-  var bx=[60,130,200];
-  h+='<svg viewBox="0 0 390 210" width="100%" style="max-width:520px" role="group" aria-label="Fishbone"><line x1="15" y1="105" x2="285" y2="105" style="stroke:var(--ink);stroke-width:3"/><rect x="285" y="80" width="95" height="50" rx="8" style="fill:var(--andon);stroke:none"/><text x="332" y="109" text-anchor="middle" font-size="12" font-weight="700" style="fill:#1d2327">'+esc(T(B("Effect","Hệ quả")))+'</text>';
-  FB.forEach(function(x,i){var top=i<3,xx=bx[i%3],y1=top?42:168,ly=top?8:172,sel=cur===i;
-   h+='<g data-dg="fish:'+i+'" role="button" tabindex="0" aria-label="'+esc(T(x.n))+'" style="cursor:pointer"><line x1="'+xx+'" y1="'+y1+'" x2="'+(xx+35)+'" y2="105" style="stroke:'+(sel?'var(--accent)':'var(--ink-2)')+';stroke-width:'+(sel?4:2)+'"/><rect x="'+(xx-32)+'" y="'+ly+'" width="84" height="30" rx="6" style="fill:var(--surface);stroke:'+(sel?'var(--accent)':'var(--line)')+';stroke-width:2"/><text x="'+(xx+10)+'" y="'+(ly+20)+'" text-anchor="middle" font-size="12" style="fill:var(--ink)">'+esc(T(x.n))+'</text></g>'});
+  var bx=[230,450,670];
+  h+='<svg viewBox="0 0 960 300" width="100%" role="group" aria-label="Fishbone"><line x1="20" y1="150" x2="760" y2="150" style="stroke:var(--ink);stroke-width:4"/><path d="M760 150l-14-9v18z" style="fill:var(--ink)"/><rect x="770" y="110" width="180" height="80" rx="12" style="fill:var(--andon);stroke:none"/><text x="860" y="146" text-anchor="middle" font-size="17" font-weight="800" style="fill:#1d2327">'+esc(T(B("Effect","Hệ quả")))+'</text><text x="860" y="170" text-anchor="middle" font-size="13" style="fill:#1d2327">'+esc(T(B("labels misaligned 5%","nhãn lệch 5%")))+'</text>';
+  FB.forEach(function(x,i){var top=i<3,xx=bx[i%3],y1=top?58:242,ly=top?10:250,sel=cur===i,lx=xx-90;
+   h+='<g data-dg="fish:'+i+'" role="button" tabindex="0" aria-label="'+esc(T(x.n))+'" style="cursor:pointer"><line x1="'+lx+'" y1="'+y1+'" x2="'+xx+'" y2="150" style="stroke:'+(sel?'var(--accent)':'var(--ink-2)')+';stroke-width:'+(sel?5:3)+'"/><rect x="'+(lx-80)+'" y="'+ly+'" width="160" height="40" rx="10" style="fill:'+(sel?'color-mix(in srgb,var(--accent) 14%,var(--surface))':'var(--surface)')+';stroke:'+(sel?'var(--accent)':'var(--line)')+';stroke-width:2"/><text x="'+lx+'" y="'+(ly+26)+'" text-anchor="middle" font-size="16" font-weight="'+(sel?800:600)+'" style="fill:var(--ink)">'+esc(T(x.n))+'</text></g>'});
   h+='</svg><p class="sup">'+esc(T(B("Sample problem: labels misaligned on 5% of packs.","Vấn đề mẫu: nhãn dán lệch trên 5% số gói.")))+'</p>'+(cur!==undefined?'<div class="ex"><b>'+esc(T(FB[cur].n))+'</b>'+esc(T(FB[cur].c))+' <span class="sup">'+esc(T(B("A possible cause: verify it with data.","Một nguyên nhân có thể: cần kiểm chứng bằng dữ liệu.")))+'</span></div>':'');
  }else{
   h+='<div class="row" style="margin-bottom:10px">'+FL.map(function(x,i){return dgBtn("flow",i,T(x.n),cur===i)}).join("")+'</div>';
@@ -2211,7 +2217,7 @@ function recapHtml(mid,keys){return recapHtml0(mid,keys)+todoHtml(mid)}
 function recapHtml0(mid,keys){
  var tl=termsFor(mid).slice(0,8);
  return '<div class="card" data-step="recap"><h2>'+U("v3_take")+'</h2><div class="takes">'+keys.map(function(k,i){return '<div class="take"><span class="tk">'+ic(["star","flag","bulb"][i%3],18)+'</span><p>'+esc(k)+'</p></div>'}).join("")+'</div>'+
- (tl.length?'<h3 style="margin-top:22px">'+U("v3_terms")+'</h3><p class="sup">'+U("v3_flip")+'</p><div class="flips">'+tl.map(function(i){var g=GL[i];return '<button class="flipc" data-flip aria-pressed="false"><span class="ff">'+esc(S.lang==="vi"?g[1]:g[0])+'</span><span class="fbk">'+esc(S.lang==="vi"?g[3]:g[2])+'</span></button>'}).join("")+'</div>':'')+'</div>'+relatedHtml(mid)}
+ (tl.length?'<h3 style="margin-top:22px">'+U("v3_terms")+'</h3><p class="sup">'+U("v3_flip")+'</p><div class="flips">'+tl.map(function(i){var g=GL[i];return '<button class="flipc" data-flip aria-pressed="false"><span class="ff"><b>'+esc(g[0])+'</b>'+(S.lang==="vi"&&g[1]&&g[1]!==g[0]?'<small>'+esc(g[1])+'</small>':'')+'</span><span class="fbk">'+esc(S.lang==="vi"?g[3]:g[2])+'</span></button>'}).join("")+'</div>':'')+'</div>'+relatedHtml(mid)}
 function relatedHtml(mid){
  var ix=-1;MODS.forEach(function(m,i){if(m.id===mid)ix=i});var pv=MODS[ix-1],nx=MODS[ix+1];
  var rd=LIB.filter(function(x){return x.m.indexOf(mid)>=0}).slice(0,3),tl=TOOLS.filter(function(x){return x.m.indexOf(mid)>=0}).slice(0,4);
